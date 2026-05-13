@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script src="config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin cá nhân - ToolShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 100px;
+            padding: 0.4rem 0.4rem 0.4rem 1rem;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            outline: none;
+            width: 280px;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-badge {
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-name {
+            color: white;
+            font-weight: 500;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 100;
+        }
+
+        .dropdown.show {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            color: #0f172a;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-radius: 8px;
+        }
+
+        .dropdown a:hover {
+            background: #f1f5f9;
+            color: #6366f1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #ec489a);
+            border-radius: 3px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .profile-avatar {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.2);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-avatar img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-avatar .avatar-camera {
+            position: absolute;
+            bottom: 0; right: 0;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .profile-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .profile-info {
+            padding: 2rem;
+        }
+
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-group label {
+            display: block;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-group p {
+            font-size: 1.1rem;
+            color: #0f172a;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .info-group .edit-icon {
+            float: right;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .info-group .edit-icon:hover {
+            color: #6366f1;
+        }
+
+        /* Stats */
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6366f1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        /* Actions */
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .action-btn, .action-btn-secondary {
+            flex: 1;
+            text-align: center;
+            padding: 0.875rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            color: white;
+            border: none;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+        }
+
+        .action-btn-secondary {
+            background: #f1f5f9;
+            color: #6366f1;
+            border: 1px solid #e2e8f0;
+        }
+
+        .action-btn-secondary:hover {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+
+        .logout-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-box h3 {
+            margin-bottom: 1rem;
+            color: #6366f1;
+        }
+
+        .footer-box p {
+            color: rgba(255,255,255,0.7);
+            margin: 0.5rem 0;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success {
+            border-left: 4px solid #6366f1;
+        }
+
+        .toast-error {
+            border-left: 4px solid #ec489a;
+        }
+
+        /* Loading */
+        .loading-wrapper {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(99,102,241,0.2);
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Edit Form */
+        .edit-form {
+            display: none;
+            margin-top: 0.5rem;
+        }
+
+        .edit-form input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edit-form button {
+            padding: 0.5rem 1rem;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+
+        .edit-form button.cancel {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .search-box input {
+                flex: 1;
+            }
+            
+            .profile-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .profile-actions {
+                flex-direction: column;
+            }
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+    
+        /* From Uiverse.io by akshat-patel28 */ 
+        .button-container {
+            display: flex;
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            height: 58px;
+            padding: 0 24px;
+            gap: 25px;
+            align-items: center;
+            border-radius: 29px;
+            box-shadow: 0 4px 15px rgba(236, 72, 154, 0.3);
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all ease-in-out 0.3s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+    
+        /* From Uiverse.io by Lakshay-art */ 
+        .grid {
+          height: 800px;
+          width: 800px;
+          background-image: linear-gradient(to right, #0f0f10 1px, transparent 1px),
+            linear-gradient(to bottom, #0f0f10 1px, transparent 1px);
+          background-size: 1rem 1rem;
+          background-position: center center;
+          position: absolute;
+          z-index: -1;
+          filter: blur(1px);
+        }
+        .white,
+        .border,
+        .darkBorderBg,
+        .glow {
+          max-height: 70px;
+          max-width: 314px;
+          height: 100%;
+          width: 100%;
+          position: absolute;
+          overflow: hidden;
+          z-index: -1;
+          border-radius: 12px;
+          filter: blur(3px);
+        }
+        .input {
+          background-color: #010201;
+          border: none;
+          width: 301px;
+          height: 56px;
+          border-radius: 10px;
+          color: white;
+          padding-inline: 59px;
+          font-size: 18px;
+        }
+        #poda {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .input::placeholder {
+          color: #c0b9c0;
+        }
+        .input:focus {
+          outline: none;
+        }
+        #main:focus-within > #input-mask {
+          display: none;
+        }
+        #input-mask {
+          pointer-events: none;
+          width: 100px;
+          height: 20px;
+          position: absolute;
+          background: linear-gradient(90deg, transparent, black);
+          top: 18px;
+          left: 70px;
+        }
+        #pink-mask {
+          pointer-events: none;
+          width: 30px;
+          height: 20px;
+          position: absolute;
+          background: #cf30aa;
+          top: 10px;
+          left: 5px;
+          filter: blur(20px);
+          opacity: 0.8;
+          transition: all 2s;
+        }
+        #main:hover > #pink-mask {
+          opacity: 0;
+        }
+        .white {
+          max-height: 63px;
+          max-width: 307px;
+          border-radius: 10px;
+          filter: blur(2px);
+        }
+        .white::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(83deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.4);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0) 0%,
+            #a099d8,
+            rgba(0, 0, 0, 0) 8%,
+            rgba(0, 0, 0, 0) 50%,
+            #dfa2da,
+            rgba(0, 0, 0, 0) 58%
+          );
+          transition: all 2s;
+        }
+        .border {
+          max-height: 59px;
+          max-width: 303px;
+          border-radius: 11px;
+          filter: blur(0.5px);
+        }
+        .border::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(70deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          filter: brightness(1.3);
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #1c191c,
+            #402fb5 5%,
+            #1c191c 14%,
+            #1c191c 50%,
+            #cf30aa 60%,
+            #1c191c 64%
+          );
+          transition: all 2s;
+        }
+        .darkBorderBg {
+          max-height: 65px;
+          max-width: 312px;
+        }
+        .darkBorderBg::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(82deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #18116a,
+            rgba(0, 0, 0, 0) 10%,
+            rgba(0, 0, 0, 0) 50%,
+            #6e1b60,
+            rgba(0, 0, 0, 0) 60%
+          );
+          transition: all 2s;
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(262deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(240deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(263deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(250deg);
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(-98deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(-120deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(-97deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(-110deg);
+        }
+        #poda:focus-within > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(442deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .glow::before {
+          transform: translate(-50%, -50%) rotate(420deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .white::before {
+          transform: translate(-50%, -50%) rotate(443deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .border::before {
+          transform: translate(-50%, -50%) rotate(430deg);
+          transition: all 4s;
+        }
+        .glow {
+          overflow: hidden;
+          filter: blur(30px);
+          opacity: 0.4;
+          max-height: 130px;
+          max-width: 354px;
+        }
+        .glow:before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(60deg);
+          position: absolute;
+          width: 999px;
+          height: 999px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #000,
+            #402fb5 5%,
+            #000 38%,
+            #000 50%,
+            #cf30aa 60%,
+            #000 87%
+          );
+          transition: all 2s;
+        }
+        @keyframes rotate {
+          100% {
+            transform: translate(-50%, -50%) rotate(450deg);
+          }
+        }
+        @keyframes leftright {
+          0% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+          49% {
+            transform: translate(250px, 0px);
+            opacity: 0;
+          }
+          80% {
+            transform: translate(-40px, 0px);
+            opacity: 0;
+          }
+          100% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+        }
+        #filter-icon {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          max-height: 40px;
+          max-width: 38px;
+          height: 100%;
+          width: 100%;
+          isolation: isolate;
+          overflow: hidden;
+          border-radius: 10px;
+          background: linear-gradient(180deg, #161329, black, #1d1b4b);
+          border: 1px solid transparent;
+        }
+        .filterBorder {
+          height: 42px;
+          width: 40px;
+          position: absolute;
+          overflow: hidden;
+          top: 7px;
+          right: 7px;
+          border-radius: 10px;
+        }
+        .filterBorder::before {
+          content: "";
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(90deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.35);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 50%,
+            rgba(0, 0, 0, 0) 50%,
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 100%
+          );
+          animation: rotate 4s linear infinite;
+        }
+        #main {
+          position: relative;
+        }
+        #search-icon {
+          position: absolute;
+          left: 20px;
+          top: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">✨ ToolShop</a>
+        <!-- From Uiverse.io by Lakshay-art --> 
+    <div class="grid" style="display:none;"></div> <!-- Hide grid to avoid breaking page layout -->
+    <div id="poda">
+      <div class="glow"></div>
+      <div class="darkBorderBg"></div>
+      <div class="darkBorderBg"></div>
+      <div class="darkBorderBg"></div>
+
+      <div class="white"></div>
+
+      <div class="border"></div>
+
+      <div id="main">
+        <input placeholder="Tìm kiếm sản phẩm..." type="text" name="text" class="input" id="searchInput" onkeypress="if(event.key === 'Enter') searchProduct()" />
+        <div id="input-mask"></div>
+        <div id="pink-mask"></div>
+        <div class="filterBorder"></div>
+        <div id="filter-icon">
+          <svg
+            preserveAspectRatio="none"
+            height="27"
+            width="27"
+            viewBox="4.8 4.56 14.832 15.408"
+            fill="none"
+          >
+            <path
+              d="M8.16 6.65002H15.83C16.47 6.65002 16.99 7.17002 16.99 7.81002V9.09002C16.99 9.56002 16.7 10.14 16.41 10.43L13.91 12.64C13.56 12.93 13.33 13.51 13.33 13.98V16.48C13.33 16.83 13.1 17.29 12.81 17.47L12 17.98C11.24 18.45 10.2 17.92 10.2 16.99V13.91C10.2 13.5 9.97 12.98 9.73 12.69L7.52 10.36C7.23 10.08 7 9.55002 7 9.20002V7.87002C7 7.17002 7.52 6.65002 8.16 6.65002Z"
+              stroke="#d6d6e6"
+              stroke-width="1"
+              stroke-miterlimit="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </div>
+        <div id="search-icon" onclick="searchProduct()" style="cursor: pointer;">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            height="24"
+            fill="none"
+            class="feather feather-search"
+          >
+            <circle stroke="url(#search)" r="8" cy="11" cx="11"></circle>
+            <line
+              stroke="url(#searchl)"
+              y2="16.65"
+              y1="22"
+              x2="16.65"
+              x1="22"
+            ></line>
+            <defs>
+              <linearGradient gradientTransform="rotate(50)" id="search">
+                <stop stop-color="#f8e7f8" offset="0%"></stop>
+                <stop stop-color="#b6a9b7" offset="50%"></stop>
+              </linearGradient>
+              <linearGradient id="searchl">
+                <stop stop-color="#b6a9b7" offset="0%"></stop>
+                <stop stop-color="#837484" offset="50%"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="button-container">
+        <!-- Trang chủ -->
+        <button class="button" onclick="window.location.href='index.html'" title="Trang chủ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 1024 1024" fill="currentColor" class="icon"><path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2zM568 868H456V664h112v204zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3h-96.1z"></path></svg>
+        </button>
+        <!-- Sản phẩm -->
+        <button class="button" onclick="window.location.href='products.html'" title="Sản phẩm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        </button>
+        <!-- Đơn hàng -->
+        <button class="button" onclick="window.location.href='orders.html'" title="Đơn hàng">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        </button>
+        <!-- Giỏ hàng -->
+        <button class="button" onclick="window.location.href='cart.html'" title="Giỏ hàng" style="position:relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><circle r="1" cy="21" cx="9"></circle><circle r="1" cy="21" cx="20"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="cart-count" class="cart-badge" style="position:absolute; top:-2px; right:-2px; margin:0; font-size:10px; padding:2px 5px; background:white; color:#ec489a;">0</span>
+        </button>
+        <!-- Tài khoản -->
+        <!-- Vòng quay -->
+        <button class="button" onclick="window.location.href='lucky_spin.html'" title="Vòng quay may mắn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path><path d="M2 12h20"></path><path d="M4.93 4.93l14.14 14.14"></path><path d="M19.07 4.93L4.93 19.07"></path></svg>
+        </button>
+        <div class="user-menu" id="userMenu">
+            <button class="button" title="Tài khoản">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5ZM8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"></path></svg>
+            </button>
+            <div class="dropdown" id="dropdown" style="top: 130%; right: 0;">
+                <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #ec489a; font-weight: 700; cursor:pointer;" id="userName" onclick="if(this.innerText.includes('Đăng nhập')) window.location.href='login.html'">🔑 Đăng nhập</div>
+                <a href="profile.html">👤 Thông tin cá nhân</a>
+                <a href="orders.html">📋 Đơn hàng của tôi</a>
+                <a href="lucky_spin.html">🎡 Vòng quay may mắn</a>
+                <a href="seller_dashboard.html" id="sellerLink" style="display:none;color:#10b981;font-weight:600;">🏪 Kênh Người Bán</a>
+                <a href="admin.html" id="adminLink" style="display:none;color:#6366f1;font-weight:600;">⚡ Quản trị Admin</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1 class="page-title">👤 Thông tin cá nhân</h1>
+    <div id="profile-content">
+        <div class="loading-wrapper">
+            <div class="loading-spinner"></div>
+            <p>Đang tải thông tin...</p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>✨ ToolShop</h3>
+            <p>Website bán dụng cụ học tập và văn phòng phẩm chất lượng hàng đầu Việt Nam.</p>
+        </div>
+        <div class="footer-box">
+            <h3>Hỗ trợ khách hàng</h3>
+            <p>📞 Hotline: 0399881064</p>
+            <p>📧 Email: 24050034@student.bdu.edu.vn</p>
+            <p>💬 Chat trực tuyến: 8:00 - 21:00</p>
+        </div>
+        <div class="footer-box">
+            <h3>Địa chỉ</h3>
+            <p>📍 123 Đường Nguyễn Huệ, Quận 1</p>
+            <p>🏢 TP. Hồ Chí Minh, Việt Nam</p>
+        </div>
+    </div>
+    <p class="copyright">© 2026 ToolShop. All rights reserved. | Thiết kế bởi ToolShop Team</p>
+</footer>
+
+<script>
+
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    function getSessionId() {
+        let sessionId = localStorage.getItem('session_id');
+        if (!sessionId) {
+            sessionId = 'session_' + Date.now();
+            localStorage.setItem('session_id', sessionId);
+        }
+        return sessionId;
+    }
+
+    async function getCart() {
+        const sessionId = getSessionId();
+        try {
+            const response = await fetch(`${API_BASE_URL}/my-cart/?session_id=${sessionId}`);
+            return await response.json();
+        } catch (error) {
+            return [];
+        }
+    }
+
+    async function updateCartCount() {
+        const cart = await getCart();
+        const total = Array.isArray(cart) ? cart.reduce((sum, item) => sum + (item.quantity || 1), 0) : 0;
+        const el = document.getElementById("cart-count");
+        if (el) el.innerHTML = total;
+    }
+
+    async function getOrderCount() {
+        const token = localStorage.getItem('token');
+        if (!token) return 0;
+        try {
+            const response = await fetch(`${API_BASE_URL}/my-orders/`, {
+                headers: { 'Authorization': `Token ${token}` }
+            });
+            const orders = await response.json();
+            return orders ? orders.length : 0;
+        } catch (error) {
+            return 0;
+        }
+    }
+
+    function loadProfile() {
+        const container = document.getElementById('profile-content');
+        const token = localStorage.getItem('token');
+        const username = localStorage.getItem('user');
+        const email = localStorage.getItem('email') || 'chua_cap_nhat@example.com';
+        
+        if (!token || !username) {
+            container.innerHTML = `
+                <div style="text-align:center; padding:3rem; background:white; border-radius:24px;">
+                    <div style="font-size:4rem;">🔒</div>
+                    <h3 style="margin:1rem 0;">Vui lòng đăng nhập</h3>
+                    <p style="color:#64748b; margin-bottom:1.5rem;">Đăng nhập để xem thông tin cá nhân của bạn</p>
+                    <a href="login.html?redirect=profile.html" style="display:inline-block; padding:0.75rem 2rem; background:linear-gradient(135deg, #6366f1, #ec489a); color:white; text-decoration:none; border-radius:100px;">Đăng nhập ngay</a>
+                </div>
+            `;
+            return;
+        }
+        
+        // Lấy thông tin profile từ backend trước (hạng, điểm, lượt quay)
+        fetch(`${API_BASE_URL}/my-profile/`, {
+            headers: { 'Authorization': `Token ${token}` }
+        })
+        .then(res => {
+            if(res.ok) return res.json();
+            throw new Error('Chưa lấy được profile');
+        })
+        .then(profileData => {
+            // Lấy số lượng đơn hàng
+            getOrderCount().then(orderCount => {
+                const joinDate = localStorage.getItem('joinDate') || new Date().toLocaleDateString('vi-VN');
+                
+                // Tính toán thanh tiến trình
+                const total = parseInt(profileData.total_spent) || 0;
+                let nextTier = 'Đồng';
+                let nextVal = 100000;
+                let currentTierName = profileData.tier || 'Mới lập';
+                let colorStart = '#9ca3af'; let colorEnd = '#4b5563';
+                
+                if (currentTierName === 'Mới lập') { nextTier = 'Đồng'; nextVal = 100000; }
+                else if (currentTierName === 'Đồng') { nextTier = 'Bạc'; nextVal = 1000000; colorStart = '#b45309'; colorEnd = '#78350f'; }
+                else if (currentTierName === 'Bạc') { nextTier = 'Vàng'; nextVal = 10000000; colorStart = '#94a3b8'; colorEnd = '#475569'; }
+                else if (currentTierName === 'Vàng') { nextTier = 'Bạch Kim'; nextVal = 100000000; colorStart = '#fbbf24'; colorEnd = '#b45309'; }
+                else if (currentTierName === 'Bạch Kim') { nextTier = 'MAX'; nextVal = total; colorStart = '#818cf8'; colorEnd = '#4f46e5'; }
+
+                let progress = (total / nextVal) * 100;
+                if (progress > 100) progress = 100;
+
+                const memberCard = `
+                    <div style="background: linear-gradient(135deg, ${colorStart}, ${colorEnd}); border-radius: 16px; padding: 20px; color: white; margin-bottom: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div>
+                                <p style="margin:0; font-size: 14px; opacity: 0.9;">Hạng Thành Viên</p>
+                                <h3 style="margin:0; font-size: 26px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">${currentTierName}</h3>
+                            </div>
+                            <div style="text-align:right;">
+                                <p style="margin:0; font-size: 14px; opacity: 0.9;">Điểm Thưởng</p>
+                                <h3 style="margin:0; font-size: 26px; font-weight: 800;">⭐ ${(profileData.points||0).toLocaleString()}</h3>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <p style="margin: 0 0 5px 0; font-size: 13px; display:flex; justify-content: space-between;">
+                                <span>Chi tiêu: ${total.toLocaleString()} đ</span>
+                                <span>${nextTier === 'MAX' ? 'Đã đạt cấp tối đa' : 'Đích: ' + nextVal.toLocaleString() + ' đ'}</span>
+                            </p>
+                            <div style="background: rgba(255,255,255,0.3); height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: white; height: 100%; width: ${progress}%; border-radius: 4px;"></div>
+                            </div>
+                            <p style="margin: 5px 0 0 0; font-size: 12px; text-align: center; opacity: 0.9;">Đặc quyền giảm giá: ${profileData.tier_discount}% / đơn</p>
+                        </div>
+                        
+                        <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                            <div style="font-size: 14px; font-weight: 600;">🎟️ Lượt quay: <span style="font-size: 18px;">${profileData.spin_tickets||0}</span></div>
+                            <div style="display: flex; gap: 10px;">
+                                <a href="lucky_spin.html" style="background: white; color: ${colorEnd}; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">🎡 Quay Ngay</a>
+                                <a href="redeem.html" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.5); color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: bold;">🎁 Đổi Quà</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.innerHTML = `
+                    <div class="profile-card">
+                        ${memberCard}
+                        
+                                                <div class="profile-header">
+                        <div class="profile-avatar" onclick="document.getElementById('avatarInput').click()">
+                                <img id="userAvatarUrl" src="${profileData.avatar || ''}" 
+                                     style="${profileData.avatar ? '' : 'display:none;'}"
+                                     onerror="this.style.display='none';">
+                                <span id="avatarFallback" style="${profileData.avatar ? 'display:none;' : ''}">👤</span>
+                                <div class="avatar-camera">📷</div>
+                                <input type="file" id="avatarInput" style="display:none;" accept="image/*" onchange="uploadAvatar(event)">
+                        </div>
+                            <h2 id="displayName">${profileData.username}</h2>
+                            <p>Tài khoản khách hàng</p>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">${orderCount}</div>
+                                <div class="stat-label">Đơn hàng</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">0</div>
+                                <div class="stat-label">Đang xử lý</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">0</div>
+                                <div class="stat-label">Đã giao</div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <div class="info-group">
+                                <label>Tên đăng nhập</label>
+                                <p>${profileData.username}</p>
+                            </div>
+                            <div class="info-group" id="emailGroup">
+                                <label>Email 
+                                    <span class="edit-icon" onclick="editEmail()">✏️</span>
+                                </label>
+                                <p id="emailValue">${profileData.email || email}</p>
+                                <div id="emailEditForm" class="edit-form">
+                                    <input type="email" id="newEmail" placeholder="Nhập email mới" value="${profileData.email || email}">
+                                    <button onclick="saveEmail()">Lưu</button>
+                                    <button class="cancel" onclick="cancelEditEmail()">Hủy</button>
+                                </div>
+                            </div>
+                            <div class="info-group">
+                                <label>Ngày tham gia</label>
+                                <p>${joinDate}</p>
+                            </div>
+                                                        <div class="info-group">
+                                <label>Trạng thái</label>
+                                <p style="color: #22c55e; font-weight: 600;">Đang hoạt động</p>
+                            </div>
+                            <div class="info-group" id="addressGroup">
+                                <label>Địa chỉ giao hàng mặc định 
+                                    <span class="edit-icon" onclick="editAddress()">✏️</span>
+                                </label>
+                                <p id="addressValue">${profileData.default_address || 'Chưa thiết lập'}</p>
+                                <div id="addressEditForm" class="edit-form">
+                                    <input type="text" id="newAddress" placeholder="Nhập địa chỉ mới" value="${profileData.default_address || ''}">
+                                    <button onclick="saveAddress()">Lưu</button>
+                                    <button class="cancel" onclick="cancelEditAddress()">Hủy</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+                    </div>
+
+                    <!-- TABS -->
+                    <div style="margin-top: 30px;">
+                        <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap: wrap;">
+                            <button onclick="showProfileTab('coupons')" class="tab-btn" id="tab-coupons" style="flex:1; padding:12px; border:2px solid #e2e8f0; background:white; border-radius:12px; cursor:pointer; font-weight:bold; font-size:14px; transition:all 0.3s;">🎫 Mã giảm giá</button>
+                            <button onclick="showProfileTab('spinHistory')" class="tab-btn" id="tab-spinHistory" style="flex:1; padding:12px; border:2px solid #e2e8f0; background:white; border-radius:12px; cursor:pointer; font-weight:bold; font-size:14px; transition:all 0.3s;">🎡 Lịch sử quay</button>
+                            <button onclick="showProfileTab('orderHistory')" class="tab-btn" id="tab-orderHistory" style="flex:1; padding:12px; border:2px solid #e2e8f0; background:white; border-radius:12px; cursor:pointer; font-weight:bold; font-size:14px; transition:all 0.3s;">📦 Lịch sử mua</button>
+                        </div>
+                        <div id="tabContent" style="background:white; border-radius:16px; padding:20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); min-height:100px;">
+                            <p style="text-align:center; color:#94a3b8;">Chọn một tab để xem chi tiết</p>
+                        </div>
+                    </div>
+                `;
+                // Auto-load coupons tab
+                showProfileTab('coupons');
+            });
+        }).catch(err => {
+            console.error(err);
+            container.innerHTML = `<p style="text-align:center;">Lỗi tải thông tin profile. Vui lòng tải lại trang.</p>`;
+        });
+
+    }
+
+    function showProfileTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+            b.style.borderColor = '#e2e8f0';
+            b.style.background = 'white';
+            b.style.color = '#0f172a';
+        });
+        const activeBtn = document.getElementById('tab-' + tab);
+        if (activeBtn) {
+            activeBtn.style.borderColor = '#6366f1';
+            activeBtn.style.background = 'linear-gradient(135deg, #6366f1, #ec489a)';
+            activeBtn.style.color = 'white';
+        }
+
+        const token = localStorage.getItem('token');
+        const container = document.getElementById('tabContent');
+        if (!token) { container.innerHTML = '<p>Vui lòng đăng nhập</p>'; return; }
+
+        if (tab === 'coupons') loadMyCoupons(token, container);
+        else if (tab === 'spinHistory') loadMySpinHistory(token, container);
+        else if (tab === 'orderHistory') loadMyOrderHistory(token, container);
+    }
+
+    async function loadMyCoupons(token, container) {
+        container.innerHTML = '<p style="text-align:center;">Đang tải...</p>';
+        try {
+            const res = await fetch(`${API_BASE_URL}/my-coupons/`, { headers: { 'Authorization': `Token ${token}` } });
+            const coupons = await res.json();
+            if (coupons.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:30px; color:#94a3b8;"><div style="font-size:3rem; margin-bottom:10px;">🎫</div><p>Bạn chưa có mã giảm giá nào. Hãy đổi điểm thưởng tại <a href="redeem.html" style="color:#6366f1;">Trạm Đổi Thưởng</a>!</p></div>';
+                return;
+            }
+            let html = '<div style="display:grid; gap:12px;">';
+            coupons.forEach(c => {
+                const isUsed = c.used_count >= c.max_uses;
+                html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:16px; border:2px solid ${isUsed ? '#e2e8f0' : '#6366f1'}; border-radius:12px; background: ${isUsed ? '#f8fafc' : 'linear-gradient(135deg, rgba(99,102,241,0.05), rgba(236,72,154,0.05))'}; ${isUsed ? 'opacity:0.6;' : ''}">
+                    <div>
+                                                <div style="font-size:18px; font-weight:800; color:${isUsed ? '#94a3b8' : '#6366f1'}; font-family:monospace; letter-spacing:2px; display:flex; align-items:center;">
+                            ${c.code}
+                            ${!isUsed ? `<button onclick="navigator.clipboard.writeText('${c.code}'); showToast('Đã sao chép mã!');" style="margin-left:10px; background:transparent; border:none; cursor:pointer; font-size:16px;" title="Sao chép">📋</button>` : ''}
+                        </div>
+                        <div style="font-size:13px; color:#64748b; margin-top:4px;">Giảm ${c.discount_percent}% • ${c.created_at}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <span style="background:${isUsed ? '#e2e8f0' : '#dcfce7'}; color:${isUsed ? '#94a3b8' : '#16a34a'}; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:bold;">${isUsed ? 'Đã dùng' : 'Còn hiệu lực'}</span>
+                    </div>
+                </div>`;
+            });
+            html += '</div>';
+            html += '<p style="margin-top:15px; font-size:13px; color:#94a3b8; text-align:center;">💡 Nhập mã giảm giá khi thanh toán để được giảm giá trực tiếp.</p>';
+            container.innerHTML = html;
+        } catch(e) {
+            container.innerHTML = '<p style="text-align:center; color:red;">Lỗi tải dữ liệu</p>';
+        }
+    }
+
+    async function loadMySpinHistory(token, container) {
+        container.innerHTML = '<p style="text-align:center;">Đang tải...</p>';
+        try {
+            const res = await fetch(`${API_BASE_URL}/my-spin-history/`, { headers: { 'Authorization': `Token ${token}` } });
+            const history = await res.json();
+            if (history.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:30px; color:#94a3b8;"><div style="font-size:3rem; margin-bottom:10px;">🎡</div><p>Chưa có lịch sử quay. <a href="lucky_spin.html" style="color:#6366f1;">Quay thử ngay</a>!</p></div>';
+                return;
+            }
+            let html = '<table style="width:100%; border-collapse:collapse;">';
+            html += '<thead><tr style="border-bottom:2px solid #e2e8f0;"><th style="text-align:left; padding:10px; color:#64748b; font-size:13px;">Phần thưởng</th><th style="text-align:right; padding:10px; color:#64748b; font-size:13px;">Thời gian</th></tr></thead><tbody>';
+            history.forEach(h => {
+                const isLucky = !h.prize_name.includes('may mắn') && !h.prize_name.includes('May mắn');
+                html += `<tr style="border-bottom:1px solid #f1f5f9;">
+                    <td style="padding:12px 10px; font-weight:${isLucky ? '700' : '400'}; color:${isLucky ? '#6366f1' : '#64748b'};">${isLucky ? '🎉' : '🍀'} ${h.prize_name}</td>
+                    <td style="padding:12px 10px; text-align:right; color:#94a3b8; font-size:13px;">${h.created_at}</td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        } catch(e) {
+            container.innerHTML = '<p style="text-align:center; color:red;">Lỗi tải dữ liệu</p>';
+        }
+    }
+
+    async function loadMyOrderHistory(token, container) {
+        container.innerHTML = '<p style="text-align:center;">Đang tải...</p>';
+        try {
+            const res = await fetch(`${API_BASE_URL}/my-orders/`, { headers: { 'Authorization': `Token ${token}` } });
+            const orders = await res.json();
+            if (!orders || orders.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:30px; color:#94a3b8;"><div style="font-size:3rem; margin-bottom:10px;">📦</div><p>Chưa có đơn hàng nào. <a href="products.html" style="color:#6366f1;">Mua sắm ngay</a>!</p></div>';
+                return;
+            }
+            const statusMap = {pending:'Chờ xử lý',confirmed:'Đã xác nhận',shipping:'Đang giao',delivered:'Đã giao',cancelled:'Đã hủy'};
+            const statusColor = {pending:'#fbbf24',confirmed:'#6366f1',shipping:'#38bdf8',delivered:'#22c55e',cancelled:'#ef4444'};
+            let html = '<div style="display:grid; gap:12px;">';
+            orders.forEach(o => {
+                html += `<div style="padding:16px; border:1px solid #e2e8f0; border-radius:12px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="window.location.href='orders.html'">
+                    <div>
+                        <div style="font-weight:700; color:#0f172a;">Đơn #${o.id}</div>
+                        <div style="font-size:13px; color:#64748b; margin-top:4px;">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-weight:700; color:#0f172a;">${Math.round(o.total_price || 0).toLocaleString('vi-VN')} ₫</div>
+                        <span style="background:${statusColor[o.status]||'#94a3b8'}22; color:${statusColor[o.status]||'#94a3b8'}; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:bold;">${statusMap[o.status]||o.status}</span>
+                    </div>
+                </div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        } catch(e) {
+            container.innerHTML = '<p style="text-align:center; color:red;">Lỗi tải dữ liệu</p>';
+        }
+    }
+
+    function editEmail() {
+        document.getElementById('emailEditForm').style.display = 'block';
+        document.getElementById('emailValue').style.display = 'none';
+    }
+
+    async function uploadAvatar(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        
+        const formData = new FormData();
+        formData.append('avatar', file);
+        
+        try {
+            showToast('Đang tải ảnh lên...');
+            const res = await fetch(`${API_BASE_URL}/update-profile/`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Token ${token}` },
+                body: formData
+            });
+            const data = await res.json();
+            if (res.ok) {
+                const imgEl = document.getElementById('userAvatarUrl');
+                const fallbackEl = document.getElementById('avatarFallback');
+                if (data.avatar) {
+                    imgEl.src = data.avatar;
+                    imgEl.style.display = 'block';
+                    if (fallbackEl) fallbackEl.style.display = 'none';
+                }
+                showToast('Cập nhật Avatar thành công!');
+            } else {
+                showToast('Lỗi: ' + (data.error || 'Không thể tải ảnh'), true);
+            }
+        } catch(e) {
+            showToast('Lỗi mạng', true);
+        }
+    }
+
+    function editAddress() {
+        document.getElementById('addressEditForm').style.display = 'block';
+        document.getElementById('addressValue').style.display = 'none';
+    }
+
+    function cancelEditAddress() {
+        document.getElementById('addressEditForm').style.display = 'none';
+        document.getElementById('addressValue').style.display = 'block';
+    }
+
+    async function saveAddress() {
+        const newAddress = document.getElementById('newAddress').value;
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        
+        try {
+            const formData = new FormData();
+            formData.append('default_address', newAddress);
+            const res = await fetch(`${API_BASE_URL}/update-profile/`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Token ${token}` },
+                body: formData
+            });
+            if (res.ok) {
+                document.getElementById('addressValue').innerHTML = newAddress || 'Chưa thiết lập';
+                cancelEditAddress();
+                showToast('Cập nhật địa chỉ thành công!');
+            } else {
+                showToast('Lỗi khi cập nhật', true);
+            }
+        } catch(e) {
+            showToast('Lỗi mạng', true);
+        }
+    }
+
+    function cancelEditEmail() {
+        document.getElementById('emailEditForm').style.display = 'none';
+        document.getElementById('emailValue').style.display = 'block';
+    }
+
+    function saveEmail() {
+        const newEmail = document.getElementById('newEmail').value;
+        if (newEmail && newEmail.includes('@')) {
+            localStorage.setItem('email', newEmail);
+            document.getElementById('emailValue').innerHTML = newEmail;
+            cancelEditEmail();
+            showToast('Cập nhật email thành công!');
+        } else {
+            showToast('Email không hợp lệ', true);
+        }
+    }
+
+    function searchProduct() {
+        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        if (keyword) window.location.href = `products.html?search=${encodeURIComponent(keyword)}`;
+    }
+
+    function updateUserMenu() {
+        const user = localStorage.getItem('user');
+        const token = localStorage.getItem('token');
+        const userNameSpan = document.getElementById('userName');
+        const dropdown = document.getElementById('dropdown');
+        const userMenu = document.getElementById('userMenu');
+        
+        if (user && token) {
+            userNameSpan.innerHTML = `👤 ${user} ▼`;
+            userNameSpan.style.cursor = 'pointer';
+            userMenu.onclick = (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('show');
+            };
+        } else {
+            userNameSpan.innerHTML = '<a href="login.html" style="color:white; text-decoration:none;">🔑 Đăng nhập</a>';
+            userNameSpan.style.cursor = 'default';
+            userMenu.onclick = null;
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        localStorage.removeItem('email');
+        localStorage.removeItem('joinDate');
+        showToast('Đã đăng xuất');
+        setTimeout(() => window.location.href = 'index.html', 1000);
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.closest('.user-menu')) {
+            const dropdown = document.getElementById('dropdown');
+            if (dropdown) dropdown.classList.remove('show');
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProfile();
+        updateCartCount();
+        updateUserMenu();
+        
+        // Set join date nếu chưa có
+        if (!localStorage.getItem('joinDate')) {
+            localStorage.setItem('joinDate', new Date().toLocaleDateString('vi-VN'));
+        }
+    });
+</script>
+</body>
+</html>

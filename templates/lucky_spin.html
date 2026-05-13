@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script src="config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vòng Quay May Mắn - ToolShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 100;
+        }
+
+        .dropdown.show {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            color: #0f172a;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-radius: 8px;
+        }
+
+        .dropdown a:hover {
+            background: #f1f5f9;
+            color: #6366f1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(245,158,11,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* Actions */
+        .action-btn {
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(236,72,154,0.4);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounceBtn 2s infinite;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(99,102,241,0.6);
+            animation: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-box h3 {
+            margin-bottom: 1rem;
+            color: #6366f1;
+        }
+
+        .footer-box p {
+            color: rgba(255,255,255,0.7);
+            margin: 0.5rem 0;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success { border-left: 4px solid #6366f1; }
+        .toast-error { border-left: 4px solid #ec489a; }
+
+        /* Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 30px rgba(236,72,154,0.3); }
+            100% { box-shadow: 0 0 70px rgba(99,102,241,0.7); }
+        }
+        @keyframes bounceBtn {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes fireworks {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .firework {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: fireworks 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* From Uiverse.io by akshat-patel28 */ 
+        .button-container {
+            display: flex;
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            height: 58px;
+            padding: 0 24px;
+            gap: 25px;
+            align-items: center;
+            border-radius: 29px;
+            box-shadow: 0 4px 15px rgba(236, 72, 154, 0.3);
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all ease-in-out 0.3s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+        .cart-badge {
+            background: white;
+            color: #ec489a;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            font-weight: bold;
+        }
+
+        /* Poda Search Bar - same as index.html */
+        .grid {
+          height: 800px; width: 800px;
+          background-image: linear-gradient(to right, #0f0f10 1px, transparent 1px),
+            linear-gradient(to bottom, #0f0f10 1px, transparent 1px);
+          background-size: 1rem 1rem; background-position: center center;
+          position: absolute; z-index: -1; filter: blur(1px);
+        }
+        .white, .border, .darkBorderBg, .glow {
+          max-height: 70px; max-width: 314px; height: 100%; width: 100%;
+          position: absolute; overflow: hidden; z-index: -1; border-radius: 12px; filter: blur(3px);
+        }
+        .input-search {
+          background-color: #010201; border: none; width: 301px; height: 56px;
+          border-radius: 10px; color: white; padding-inline: 59px; font-size: 18px;
+        }
+        #poda { display: flex; align-items: center; justify-content: center; }
+        .input-search::placeholder { color: #c0b9c0; }
+        .input-search:focus { outline: none; }
+        #main-spin:focus-within > #input-mask-spin { display: none; }
+        #input-mask-spin {
+          pointer-events: none; width: 100px; height: 20px; position: absolute;
+          background: linear-gradient(90deg, transparent, black); top: 18px; left: 70px;
+        }
+        #pink-mask-spin {
+          pointer-events: none; width: 30px; height: 20px; position: absolute;
+          background: #cf30aa; top: 10px; left: 5px; filter: blur(20px);
+          opacity: 0.8; transition: all 2s;
+        }
+        #main-spin:hover > #pink-mask-spin { opacity: 0; }
+        .white { max-height: 63px; max-width: 307px; border-radius: 10px; filter: blur(2px); }
+        .white::before {
+          content: ""; z-index: -2; text-align: center; top: 50%; left: 50%;
+          transform: translate(-50%, -50%) rotate(83deg); position: absolute;
+          width: 600px; height: 600px; background-repeat: no-repeat; background-position: 0 0;
+          filter: brightness(1.4);
+          background-image: conic-gradient(rgba(0,0,0,0) 0%, #a099d8, rgba(0,0,0,0) 8%, rgba(0,0,0,0) 50%, #dfa2da, rgba(0,0,0,0) 58%);
+          transition: all 2s;
+        }
+        .border { max-height: 59px; max-width: 303px; border-radius: 11px; filter: blur(0.5px); }
+        .border::before {
+          content: ""; z-index: -2; text-align: center; top: 50%; left: 50%;
+          transform: translate(-50%, -50%) rotate(70deg); position: absolute;
+          width: 600px; height: 600px; filter: brightness(1.3);
+          background-repeat: no-repeat; background-position: 0 0;
+          background-image: conic-gradient(#1c191c, #402fb5 5%, #1c191c 14%, #1c191c 50%, #cf30aa 60%, #1c191c 64%);
+          transition: all 2s;
+        }
+        .darkBorderBg { max-height: 65px; max-width: 312px; }
+        .darkBorderBg::before {
+          content: ""; z-index: -2; text-align: center; top: 50%; left: 50%;
+          transform: translate(-50%, -50%) rotate(82deg); position: absolute;
+          width: 600px; height: 600px; background-repeat: no-repeat; background-position: 0 0;
+          background-image: conic-gradient(rgba(0,0,0,0), #18116a, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 50%, #6e1b60, rgba(0,0,0,0) 60%);
+          transition: all 2s;
+        }
+        #poda:hover > .darkBorderBg::before { transform: translate(-50%, -50%) rotate(-98deg); }
+        #poda:hover > .glow::before { transform: translate(-50%, -50%) rotate(-120deg); }
+        #poda:hover > .white::before { transform: translate(-50%, -50%) rotate(-97deg); }
+        #poda:hover > .border::before { transform: translate(-50%, -50%) rotate(-110deg); }
+        #poda:focus-within > .darkBorderBg::before { transform: translate(-50%, -50%) rotate(442deg); transition: all 4s; }
+        #poda:focus-within > .glow::before { transform: translate(-50%, -50%) rotate(420deg); transition: all 4s; }
+        #poda:focus-within > .white::before { transform: translate(-50%, -50%) rotate(443deg); transition: all 4s; }
+        #poda:focus-within > .border::before { transform: translate(-50%, -50%) rotate(430deg); transition: all 4s; }
+        .glow { overflow: hidden; filter: blur(30px); opacity: 0.4; max-height: 130px; max-width: 354px; }
+        .glow:before {
+          content: ""; z-index: -2; text-align: center; top: 50%; left: 50%;
+          transform: translate(-50%, -50%) rotate(60deg); position: absolute;
+          width: 999px; height: 999px; background-repeat: no-repeat; background-position: 0 0;
+          background-image: conic-gradient(#000, #402fb5 5%, #000 38%, #000 50%, #cf30aa 60%, #000 87%);
+          transition: all 2s;
+        }
+        @keyframes rotate { 100% { transform: translate(-50%, -50%) rotate(450deg); } }
+        .filterBorder-spin { height: 42px; width: 40px; position: absolute; overflow: hidden; top: 7px; right: 7px; border-radius: 10px; }
+        .filterBorder-spin::before {
+          content: ""; text-align: center; top: 50%; left: 50%;
+          transform: translate(-50%, -50%) rotate(90deg); position: absolute;
+          width: 600px; height: 600px; background-repeat: no-repeat; background-position: 0 0;
+          filter: brightness(1.35);
+          background-image: conic-gradient(rgba(0,0,0,0), #3d3a4f, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 50%, #3d3a4f, rgba(0,0,0,0) 100%);
+          animation: rotate 4s linear infinite;
+        }
+        #filter-icon-spin {
+          position: absolute; top: 8px; right: 8px;
+          display: flex; align-items: center; justify-content: center; z-index: 2;
+          max-height: 40px; max-width: 38px; height: 100%; width: 100%;
+          isolation: isolate; overflow: hidden; border-radius: 10px;
+          background: linear-gradient(180deg, #161329, black, #1d1b4b);
+          border: 1px solid transparent;
+        }
+        #main-spin { position: relative; }
+        #search-icon-spin { position: absolute; left: 20px; top: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">✨ ToolShop</a>
+    <div class="grid" style="display:none;"></div>
+    <div id="poda">
+      <div class="glow"></div>
+      <div class="darkBorderBg"></div>
+      <div class="darkBorderBg"></div>
+      <div class="darkBorderBg"></div>
+      <div class="white"></div>
+      <div class="border"></div>
+      <div id="main-spin">
+        <input placeholder="Tìm kiếm sản phẩm..." type="text" name="text" class="input-search" id="searchInput" onkeypress="if(event.key === 'Enter') searchProduct()" />
+        <div id="input-mask-spin"></div>
+        <div id="pink-mask-spin"></div>
+        <div class="filterBorder-spin"></div>
+        <div id="filter-icon-spin">
+          <svg preserveAspectRatio="none" height="27" width="27" viewBox="4.8 4.56 14.832 15.408" fill="none">
+            <path d="M8.16 6.65002H15.83C16.47 6.65002 16.99 7.17002 16.99 7.81002V9.09002C16.99 9.56002 16.7 10.14 16.41 10.43L13.91 12.64C13.56 12.93 13.33 13.51 13.33 13.98V16.48C13.33 16.83 13.1 17.29 12.81 17.47L12 17.98C11.24 18.45 10.2 17.92 10.2 16.99V13.91C10.2 13.5 9.97 12.98 9.73 12.69L7.52 10.36C7.23 10.08 7 9.55002 7 9.20002V7.87002C7 7.17002 7.52 6.65002 8.16 6.65002Z" stroke="#d6d6e6" stroke-width="1" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div id="search-icon-spin" onclick="searchProduct()" style="cursor: pointer;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" height="24" fill="none" class="feather feather-search">
+            <circle stroke="url(#search-spin)" r="8" cy="11" cx="11"></circle>
+            <line stroke="url(#searchl-spin)" y2="16.65" y1="22" x2="16.65" x1="22"></line>
+            <defs>
+              <linearGradient gradientTransform="rotate(50)" id="search-spin">
+                <stop stop-color="#f8e7f8" offset="0%"></stop>
+                <stop stop-color="#b6a9b7" offset="50%"></stop>
+              </linearGradient>
+              <linearGradient id="searchl-spin">
+                <stop stop-color="#b6a9b7" offset="0%"></stop>
+                <stop stop-color="#837484" offset="50%"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="button-container">
+        <button class="button" onclick="window.location.href='index.html'" title="Trang chủ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 1024 1024" fill="currentColor" class="icon"><path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2zM568 868H456V664h112v204zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3h-96.1z"></path></svg>
+        </button>
+        <button class="button" onclick="window.location.href='products.html'" title="Sản phẩm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        </button>
+        <button class="button" onclick="window.location.href='orders.html'" title="Đơn hàng">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        </button>
+        <button class="button" onclick="window.location.href='cart.html'" title="Giỏ hàng" style="position:relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><circle r="1" cy="21" cx="9"></circle><circle r="1" cy="21" cx="20"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="cart-count" class="cart-badge">0</span>
+        </button>
+        <!-- Vòng quay -->
+        <button class="button" onclick="window.location.href='lucky_spin.html'" title="Vòng quay may mắn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path><path d="M2 12h20"></path><path d="M4.93 4.93l14.14 14.14"></path><path d="M19.07 4.93L4.93 19.07"></path></svg>
+        </button>
+        <div class="user-menu" id="userMenu">
+            <button class="button" title="Tài khoản">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5ZM8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"></path></svg>
+            </button>
+            <div class="dropdown" id="dropdown" style="top: 130%; right: 0;">
+                <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #ec489a; font-weight: 700; cursor:pointer;" id="userName" onclick="if(this.innerText.includes('Đăng nhập')) window.location.href='login.html'">🔑 Đăng nhập</div>
+                <a href="profile.html">👤 Thông tin cá nhân</a>
+                <a href="lucky_spin.html">🎡 Vòng quay may mắn</a>
+                <a href="redeem.html">🎁 Trạm đổi thưởng</a>
+                <a href="orders.html">📋 Đơn hàng của tôi</a>
+                <a href="seller_dashboard.html" id="sellerLink" style="display:none;color:#10b981;font-weight:600;">🏪 Kênh Người Bán</a>
+                <a href="admin.html" id="adminLink" style="display:none;color:#6366f1;font-weight:600;">⚡ Quản trị Admin</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+    .info-section {
+        background: white;
+        border-radius: 24px;
+        padding: 2.5rem;
+        margin: 3rem auto;
+        max-width: 1000px;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    }
+    .info-section h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+    }
+    .info-card {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s;
+    }
+    .info-card:hover {
+        border-color: #6366f1;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(99,102,241,0.1);
+    }
+    .info-card .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .info-card h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+    }
+    .info-card p {
+        font-size: 0.875rem;
+        color: #64748b;
+        line-height: 1.6;
+    }
+    .tier-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+    }
+    .tier-table th {
+        text-align: left;
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #94a3b8;
+        font-weight: 600;
+    }
+    .tier-table td {
+        padding: 0.875rem 1rem;
+        font-size: 0.9rem;
+        background: #f8fafc;
+    }
+    .tier-table td:first-child {
+        border-radius: 12px 0 0 12px;
+    }
+    .tier-table td:last-child {
+        border-radius: 0 12px 12px 0;
+    }
+    .tier-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+    .tier-new { background: #f1f5f9; color: #64748b; }
+    .tier-dong { background: #fff7ed; color: #c2410c; }
+    .tier-bac { background: #f0fdf4; color: #15803d; }
+    .tier-vang { background: #fefce8; color: #a16207; }
+    .tier-bachkim { background: #eff6ff; color: #1d4ed8; }
+    .milestone-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+        border-left: 4px solid #6366f1;
+        transition: all 0.3s;
+    }
+    .milestone-item:hover {
+        background: #f1f5f9;
+        transform: translateX(4px);
+    }
+    .milestone-item .milestone-amount {
+        font-weight: 700;
+        color: #6366f1;
+        font-size: 1rem;
+        min-width: 130px;
+    }
+    .milestone-item .milestone-reward {
+        color: #0f172a;
+        font-size: 0.9rem;
+    }
+    .steps-list {
+        counter-reset: step-counter;
+        list-style: none;
+    }
+    .steps-list li {
+        counter-increment: step-counter;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: #0f172a;
+    }
+    .steps-list li::before {
+        content: counter(step-counter);
+        min-width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #6366f1, #ec489a);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+    .steps-list li span {
+        padding-top: 6px;
+        line-height: 1.6;
+        color: #334155;
+    }
+</style>
+
+<div class="container" style="max-width: 900px;">
+    <h1 class="page-title">🎡 Vòng Quay May Mắn</h1>
+    <p style="color: #64748b; margin-bottom: 30px; font-size: 1.1rem;">Thử vận may của bạn để trúng ngay Xe Máy hoặc vô vàn quà tặng hấp dẫn!</p>
+    
+    <div style="margin-bottom: 40px; font-size: 20px; font-weight: bold; color: white; background: linear-gradient(90deg, #ec489a, #6366f1); padding: 12px 30px; display: inline-block; border-radius: 50px; box-shadow: 0 4px 15px rgba(236,72,154,0.4);">
+        Lượt quay của bạn: <span id="ticketCount" style="font-size: 28px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); margin-left: 5px;">0</span>
+    </div>
+
+    <div id="platinumChoice" style="display:none; margin-bottom:20px; background: rgba(99, 102, 241, 0.1); border: 2px solid #6366f1; padding: 15px; border-radius: 12px;">
+        <h3 style="color:#6366f1; margin-bottom:10px; font-size:1.1rem;">💎 Đặc quyền Bạch Kim: Chọn Phần Thưởng Đặc Biệt</h3>
+        <select id="grandPrizeSelect" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'Syne', sans-serif; font-size: 1rem; width: 100%; max-width: 300px; outline: none; background: white; cursor: pointer;" onchange="updateGrandPrizeLabel()">
+            <option value="Xe máy Honda SH">🏍️ Xe máy Honda SH</option>
+            <option value="Laptop Macbook Pro">💻 Laptop Macbook Pro</option>
+            <option value="iPhone 17 Pro Max">📱 iPhone 17 Pro Max</option>
+        </select>
+    </div>
+
+    <div class="wheel-container" style="position: relative; width: 360px; height: 360px; margin: 0 auto; padding: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 40px rgba(0,0,0,0.15);">
+        <!-- Outer glow animation -->
+        <div id="wheelOuterGlow" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%; box-shadow: 0 0 40px rgba(236,72,154,0.5); z-index: 1; pointer-events: none; animation: glowPulse 2s infinite alternate;"></div>
+        
+        <!-- The Wheel -->
+        <canvas id="wheelCanvas" width="336" height="336" style="border-radius: 50%; box-shadow: 0 0 15px rgba(0,0,0,0.2); transition: transform 5s cubic-bezier(0.15, 0.85, 0.15, 1); position: relative; z-index: 2; border: 5px solid #fff;"></canvas>
+        
+        <!-- The Pointer -->
+        <div id="wheelPointer1" style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-top: 45px solid #ef4444; z-index: 10; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></div>
+        <div id="wheelPointer2" style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 30px solid #fca5a5; z-index: 11;"></div>
+        
+        <!-- Center Dot -->
+        <div id="wheelCenterDot" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: radial-gradient(circle, #fff 30%, #f1f5f9 100%); border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.4); border: 6px solid #6366f1; z-index: 5;"></div>
+    </div>
+    
+    <div style="margin-top: 60px; margin-bottom: 20px;">
+        <button id="spinBtn" class="action-btn" onclick="spinWheel()">QUAY NGAY</button>
+    </div>
+</div>
+
+<!-- ===== THÔNG TIN VÒNG QUAY ===== -->
+<div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem 4rem;">
+
+    <!-- Cách nhận lượt quay -->
+    <div class="info-section">
+        <h2>🎫 Cách Nhận Lượt Quay</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="card-icon">🛒</div>
+                <h3>Mua sắm tích lũy</h3>
+                <p>Mỗi khi mua hàng đạt các mốc tích lũy, bạn sẽ tự động nhận lượt quay vòng may mắn. Càng mua nhiều, càng nhiều lượt quay!</p>
+            </div>
+            <div class="info-card">
+                <div class="card-icon">📅</div>
+                <h3>Admin phát hàng tuần</h3>
+                <p>Mỗi tuần, admin sẽ phát lượt quay miễn phí cho toàn bộ thành viên dựa trên hạng tài khoản của bạn. Hạng càng cao, lượt quay càng nhiều!</p>
+            </div>
+            <div class="info-card">
+                <div class="card-icon">🎰</div>
+                <h3>Trúng thưởng từ vòng quay</h3>
+                <p>Một số ô thưởng đặc biệt sẽ tặng thêm lượt quay ngay lập tức khi trúng. Cơ hội quay liên tiếp không giới hạn!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mốc chi tiêu nhận lượt quay -->
+    <div class="info-section">
+        <h2>💰 Mốc Chi Tiêu Nhận Lượt Quay</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Tích lũy chi tiêu để nhận lượt quay miễn phí. Lượt quay được cộng tự động khi đạt mốc.</p>
+        
+        <div class="milestone-item">
+            <span class="milestone-amount">50,000đ</span>
+            <span class="milestone-reward">🎫 Nhận <strong>1 lượt quay</strong> — Dành cho thành viên Mới lập bắt đầu mua sắm</span>
+        </div>
+        <div class="milestone-item">
+            <span class="milestone-amount">100,000đ</span>
+            <span class="milestone-reward">🎫 Nhận <strong>2 lượt quay</strong> — Đạt hạng Đồng, trải nghiệm mua sắm đầu tiên</span>
+        </div>
+        <div class="milestone-item">
+            <span class="milestone-amount">500,000đ</span>
+            <span class="milestone-reward">🎫 Nhận <strong>3 lượt quay</strong> — Khách hàng thân thiết hạng Đồng</span>
+        </div>
+        <div class="milestone-item" style="border-left-color: #15803d;">
+            <span class="milestone-amount" style="color: #15803d;">1,000,000đ</span>
+            <span class="milestone-reward">🎫🎫 Nhận <strong>5 lượt quay</strong> — Đạt hạng Bạc, ưu đãi vòng quay đặc biệt</span>
+        </div>
+        <div class="milestone-item" style="border-left-color: #a16207;">
+            <span class="milestone-amount" style="color: #a16207;">5,000,000đ</span>
+            <span class="milestone-reward">🎫🎫🎫 Nhận <strong>8 lượt quay</strong> — Thành viên hạng Vàng VIP</span>
+        </div>
+        <div class="milestone-item" style="border-left-color: #1d4ed8;">
+            <span class="milestone-amount" style="color: #1d4ed8;">10,000,000đ</span>
+            <span class="milestone-reward">🎫🎫🎫🎫 Nhận <strong>15 lượt quay</strong> — Đạt hạng Bạch Kim — Cao nhất!</span>
+        </div>
+    </div>
+
+    <!-- Lượt quay hàng tuần theo hạng -->
+    <div class="info-section">
+        <h2>🏅 Lượt Quay Admin Phát Hàng Tuần Theo Hạng</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Mỗi thứ Hai hàng tuần, admin sẽ tự động phân phối lượt quay cho tất cả thành viên theo hạng tài khoản hiện tại.</p>
+
+        <table class="tier-table">
+            <thead>
+                <tr>
+                    <th>Hạng tài khoản</th>
+                    <th>Điều kiện</th>
+                    <th>Lượt quay/tuần</th>
+                    <th>Ưu đãi thêm</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="tier-badge tier-new">⬜ Mới lập</span></td>
+                    <td>Tổng chi tiêu: <strong>0đ</strong></td>
+                    <td><strong style="color: #64748b;">1 lượt/tuần</strong></td>
+                    <td style="color: #94a3b8;">—</td>
+                </tr>
+                <tr>
+                    <td><span class="tier-badge tier-dong">🟤 Đồng</span></td>
+                    <td>Tổng chi tiêu: <strong>1đ – 99.999đ</strong></td>
+                    <td><strong style="color: #c2410c;">2 lượt/tuần</strong></td>
+                    <td style="font-size: 0.8rem; color: #64748b;">Giảm giá 5%</td>
+                </tr>
+                <tr>
+                    <td><span class="tier-badge tier-bac">⚪ Bạc</span></td>
+                    <td>Tổng chi tiêu: <strong>100.000đ – 999.999đ</strong></td>
+                    <td><strong style="color: #15803d;">3 lượt/tuần</strong></td>
+                    <td style="font-size: 0.8rem; color: #64748b;">Giảm giá 10%</td>
+                </tr>
+                <tr>
+                    <td><span class="tier-badge tier-vang">🟡 Vàng</span></td>
+                    <td>Tổng chi tiêu: <strong>1.000.000đ – 9.999.999đ</strong></td>
+                    <td><strong style="color: #a16207;">5 lượt/tuần</strong></td>
+                    <td style="font-size: 0.8rem; color: #64748b;">Giảm giá 15%</td>
+                </tr>
+                <tr>
+                    <td><span class="tier-badge tier-bachkim">💎 Bạch Kim</span></td>
+                    <td>Tổng chi tiêu: <strong>≥ 10.000.000đ</strong></td>
+                    <td><strong style="color: #1d4ed8;">10 lượt/tuần</strong></td>
+                    <td style="font-size: 0.8rem; color: #64748b;">Giảm giá 20% + ưu tiên</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Hướng dẫn cách quay -->
+    <div class="info-section">
+        <h2>📖 Hướng Dẫn Cách Quay</h2>
+        <ul class="steps-list">
+            <li>
+                <span><strong>Đăng nhập tài khoản</strong> — Bạn cần đăng nhập để có thể sử dụng lượt quay. Nếu chưa có tài khoản, hãy <a href="register.html" style="color: #6366f1;">đăng ký ngay</a>.</span>
+            </li>
+            <li>
+                <span><strong>Kiểm tra số lượt quay</strong> — Lượt quay của bạn hiển thị ngay trên đầu trang. Nếu chưa có lượt, hãy mua sắm để tích lũy hoặc chờ admin phát vào đầu tuần.</span>
+            </li>
+            <li>
+                <span><strong>Nhấn nút "QUAY NGAY"</strong> — Vòng quay sẽ tự động quay và dừng tại ô phần thưởng. Mỗi lần nhấn tiêu tốn <strong>1 lượt quay</strong>.</span>
+            </li>
+            <li>
+                <span><strong>Nhận phần thưởng</strong> — Phần thưởng sẽ được cộng tự động vào tài khoản của bạn (điểm thưởng, lượt quay thêm, v.v.). Với quà vật lý, admin sẽ liên hệ trong vòng <strong>3 ngày làm việc</strong>.</span>
+            </li>
+            <li>
+                <span><strong>Xem lịch sử</strong> — Truy cập <a href="profile.html" style="color: #6366f1;">trang cá nhân</a> để xem toàn bộ lịch sử lượt quay và phần thưởng đã nhận.</span>
+            </li>
+        </ul>
+
+        <div style="background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(236,72,154,0.08)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.25rem 1.5rem; margin-top: 1.5rem;">
+            <p style="font-weight: 600; color: #6366f1; margin-bottom: 0.5rem;">💡 Mẹo hay</p>
+            <p style="font-size: 0.9rem; color: #334155; line-height: 1.6;">
+                Nâng hạng tài khoản lên <strong>Bạch Kim</strong> để nhận tới <strong>10 lượt quay mỗi tuần</strong> từ admin — hoàn toàn miễn phí! Hãy mua sắm thêm để đạt mốc <strong>10.000.000đ</strong> tổng chi tiêu.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>✨ ToolShop</h3>
+            <p>Website bán dụng cụ học tập và văn phòng phẩm chất lượng hàng đầu Việt Nam.</p>
+        </div>
+        <div class="footer-box">
+            <h3>Hỗ trợ khách hàng</h3>
+            <p>📞 Hotline: 0399881064</p>
+            <p>📧 Email: 24050034@student.bdu.edu.vn</p>
+            <p>💬 Chat trực tuyến: 8:00 - 21:00</p>
+        </div>
+        <div class="footer-box">
+            <h3>Địa chỉ</h3>
+            <p>📍 123 Đường Nguyễn Huệ, Quận 1</p>
+            <p>🏢 TP. Hồ Chí Minh, Việt Nam</p>
+        </div>
+    </div>
+    <p class="copyright">© 2026 ToolShop. All rights reserved. | Thiết kế bởi ToolShop Team</p>
+</footer>
+
+<script>
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    function getSessionId() {
+        let sessionId = localStorage.getItem('session_id');
+        if (!sessionId) {
+            sessionId = 'session_' + Date.now();
+            localStorage.setItem('session_id', sessionId);
+        }
+        return sessionId;
+    }
+
+    async function getCart() {
+        const sessionId = getSessionId();
+        try {
+            const response = await fetch(`${API_BASE_URL}/my-cart/?session_id=${sessionId}`);
+            return await response.json();
+        } catch (error) {
+            return [];
+        }
+    }
+
+    async function updateCartCount() {
+        const cart = await getCart();
+        const total = Array.isArray(cart) ? cart.reduce((sum, item) => sum + (item.quantity || 1), 0) : 0;
+        const el = document.getElementById("cart-count");
+        if (el) el.innerHTML = total;
+    }
+
+    function searchProduct() {
+        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        if (keyword) window.location.href = `products.html?search=${encodeURIComponent(keyword)}`;
+    }
+
+    function updateUserMenu() {
+        const user = localStorage.getItem('user');
+        const token = localStorage.getItem('token');
+        const userNameSpan = document.getElementById('userName');
+        const dropdown = document.getElementById('dropdown');
+        const userMenu = document.getElementById('userMenu');
+        
+        if (user && token) {
+            userNameSpan.innerHTML = `👤 ${user} ▼`;
+            userNameSpan.style.cursor = 'pointer';
+            userMenu.onclick = (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('show');
+            };
+        } else {
+            userNameSpan.innerHTML = '🔑 Đăng nhập';
+            userNameSpan.style.cursor = 'pointer';
+            userMenu.onclick = () => window.location.href='login.html';
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        localStorage.removeItem('email');
+        localStorage.removeItem('joinDate');
+        showToast('Đã đăng xuất');
+        setTimeout(() => window.location.href = 'index.html', 1000);
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.closest('.user-menu')) {
+            const dropdown = document.getElementById('dropdown');
+            if (dropdown) dropdown.classList.remove('show');
+        }
+    };
+
+    let isSpinning = false;
+    let currentRotation = 0;
+    let segments = [];
+    let userTier = 'new';
+    let grandPrizeChoice = 'Xe máy Honda SH';
+
+    function updateGrandPrizeLabel() {
+        if (userTier !== 'bachkim') return;
+        grandPrizeChoice = document.getElementById('grandPrizeSelect').value;
+        segments.forEach(s => {
+            if (s.type === 'grand') s.text = grandPrizeChoice;
+        });
+        drawWheel();
+    }
+
+    function applyTierStyling(tier) {
+        const wheelOuter = document.getElementById('wheelOuterGlow');
+        const pointer1 = document.getElementById('wheelPointer1');
+        const pointer2 = document.getElementById('wheelPointer2');
+        const centerDot = document.getElementById('wheelCenterDot');
+        
+        let glowColor = 'rgba(236,72,154,0.5)';
+        let dotBorder = '#6366f1';
+        let ptr1 = '#ef4444';
+        let ptr2 = '#fca5a5';
+        
+        if (tier === 'bac') {
+            glowColor = 'rgba(203,213,225,0.8)'; dotBorder = '#94a3b8'; ptr1 = '#64748b'; ptr2 = '#cbd5e1';
+        } else if (tier === 'vang') {
+            glowColor = 'rgba(250,204,21,0.8)'; dotBorder = '#ca8a04'; ptr1 = '#eab308'; ptr2 = '#fef08a';
+        } else if (tier === 'bachkim') {
+            glowColor = 'rgba(45,212,191,0.8)'; dotBorder = '#2dd4bf'; ptr1 = '#ec489a'; ptr2 = '#f472b6';
+        }
+        
+        if (wheelOuter) wheelOuter.style.boxShadow = `0 0 40px ${glowColor}`;
+        if (centerDot) centerDot.style.borderColor = dotBorder;
+        if (pointer1) pointer1.style.borderTopColor = ptr1;
+        if (pointer2) pointer2.style.borderTopColor = ptr2;
+    }
+    
+    // Màu sắc theo loại phần thưởng (Gradients)
+    const colorMap = {
+        'grand': ['#ff0f7b', '#f89b29'],    // Vibrant Pink-Orange
+        'product': ['#8e2de2', '#4a00e0'],  // Deep Purple
+        'points': ['#11998e', '#38ef7d'],   // Bright Green
+        'ticket': ['#f12711', '#f5af19'],   // Fire Orange-Yellow
+        'none': ['#4b6cb7', '#182848']      // Deep Blue
+    };
+    
+    // Nếu hết màu thì dùng mảng random gradients
+    const fallbackGradients = [
+        ['#ff9a9e', '#fecfef'],
+        ['#a18cd1', '#fbc2eb'],
+        ['#84fab0', '#8fd3f4'],
+        ['#ffc3a0', '#ffafbd'],
+        ['#00c6ff', '#0072ff'],
+        ['#f77062', '#fe5196']
+    ];
+
+    async function loadPrizes() {
+        try {
+            const res = await fetch(`${API_BASE_URL}/spin-prizes/`, {
+                headers: { 'Authorization': `Token ${localStorage.getItem('token') || ''}` }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                segments = data.map((p, index) => {
+                    let text = p.name;
+                    if (p.prize_type === 'grand' && userTier === 'bachkim') {
+                        text = grandPrizeChoice;
+                    }
+                    // For multiple slices of the same type, we want them to look slightly different or just use the fallback if we want variety
+                    // To ensure variety, if it's 'none' or 'points', we can mix in the fallback gradients
+                    let grad = colorMap[p.prize_type];
+                    if ((p.prize_type === 'none' || p.prize_type === 'points') && index > 3) {
+                         grad = fallbackGradients[index % fallbackGradients.length];
+                    }
+                    if (!grad) grad = fallbackGradients[index % fallbackGradients.length];
+                    
+                    return {
+                        id: p.id,
+                        text: text,
+                        type: p.prize_type,
+                        colors: grad
+                    };
+                });
+                drawWheel();
+            }
+        } catch(e) { console.error("Lỗi tải danh sách giải thưởng", e); }
+    }
+
+    function drawWheel() {
+        const canvas = document.getElementById("wheelCanvas");
+        if(!canvas || segments.length === 0) return;
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = centerX;
+        const arc = (2 * Math.PI) / segments.length;
+
+        for (let i = 0; i < segments.length; i++) {
+            const angle = i * arc;
+            
+            // Create gradient for each slice
+            const x1 = centerX + Math.cos(angle) * radius;
+            const y1 = centerY + Math.sin(angle) * radius;
+            const x2 = centerX + Math.cos(angle + arc) * radius;
+            const y2 = centerY + Math.sin(angle + arc) * radius;
+            
+            const gradient = ctx.createLinearGradient(centerX, centerY, (x1+x2)/2, (y1+y2)/2);
+            gradient.addColorStop(0, segments[i].colors[0]);
+            gradient.addColorStop(1, segments[i].colors[1]);
+            
+            ctx.beginPath();
+            ctx.fillStyle = gradient;
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, angle, angle + arc, false);
+            ctx.lineTo(centerX, centerY);
+            ctx.fill();
+
+            // Inner lines for 3D effect
+            ctx.strokeStyle = "rgba(255,255,255,0.6)";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Text
+            ctx.save();
+            ctx.fillStyle = "white";
+            ctx.font = "bold 16px Inter";
+            ctx.shadowColor = "rgba(0,0,0,0.8)";
+            ctx.shadowBlur = 5;
+            ctx.shadowOffsetX = 1;
+            ctx.shadowOffsetY = 1;
+            
+            ctx.translate(
+                centerX + Math.cos(angle + arc / 2) * (radius - 75),
+                centerY + Math.sin(angle + arc / 2) * (radius - 75)
+            );
+            ctx.rotate(angle + arc / 2 + Math.PI / 2);
+            
+            // Text wrapping logic if text is too long
+            const text = segments[i].text;
+            if (text.length > 15) {
+                const words = text.split(' ');
+                let line1 = words.slice(0, Math.ceil(words.length/2)).join(' ');
+                let line2 = words.slice(Math.ceil(words.length/2)).join(' ');
+                ctx.fillText(line1, -ctx.measureText(line1).width / 2, -10);
+                ctx.fillText(line2, -ctx.measureText(line2).width / 2, 10);
+            } else {
+                ctx.fillText(text, -ctx.measureText(text).width / 2, 0);
+            }
+            
+            ctx.restore();
+        }
+        
+        // Add a glossy overlay over the whole wheel
+        const glossGrad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+        glossGrad.addColorStop(0, "rgba(255,255,255,0.4)");
+        glossGrad.addColorStop(0.5, "rgba(255,255,255,0.0)");
+        glossGrad.addColorStop(1, "rgba(0,0,0,0.2)");
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.fillStyle = glossGrad;
+        ctx.fill();
+    }
+
+    function createFirework(x, y, color) {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.left = x + 'px';
+        fw.style.top = y + 'px';
+        fw.style.background = color;
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+
+    function celebrate() {
+        const colors = ['#f87171', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa', '#f472b6'];
+        for(let i=0; i<30; i++) {
+            setTimeout(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                createFirework(x, y, color);
+            }, i * 50);
+        }
+    }
+
+    function fetchTickets() {
+        const token = localStorage.getItem('token');
+        if(!token) return;
+        fetch(`${API_BASE_URL}/my-profile/`, {
+            headers: { 'Authorization': `Token ${token}` }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.spin_tickets !== undefined) {
+                document.getElementById('ticketCount').innerText = data.spin_tickets;
+            }
+            if(data.tier) {
+                userTier = data.tier;
+                applyTierStyling(userTier);
+                if (userTier === 'bachkim') {
+                    document.getElementById('platinumChoice').style.display = 'block';
+                    // Re-apply label to grand prize now that tier is loaded
+                    updateGrandPrizeLabel();
+                } else {
+                    document.getElementById('platinumChoice').style.display = 'none';
+                }
+                // Reload prizes because they depend on tier
+                loadPrizes();
+            }
+        });
+    }
+
+    async function spinWheel() {
+        if (isSpinning) return;
+        if (segments.length === 0) return showToast("Chưa tải xong dữ liệu vòng quay!", true);
+        
+        const token = localStorage.getItem('token');
+        if (!token) {
+            showToast('Vui lòng đăng nhập để quay!', true);
+            setTimeout(() => window.location.href = 'login.html?redirect=lucky_spin.html', 1500);
+            return;
+        }
+
+        const ticketEl = document.getElementById('ticketCount');
+        if (parseInt(ticketEl.innerText) <= 0) {
+            showToast('Hết lượt quay! Mua thêm hàng để nhận lượt quay nhé.', true);
+            return;
+        }
+
+        isSpinning = true;
+        document.getElementById('spinBtn').style.opacity = '0.5';
+        document.getElementById('spinBtn').style.animation = 'none';
+        const canvas = document.getElementById("wheelCanvas");
+        
+        try {
+            const response = await fetch(`${API_BASE_URL}/spin/`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Token ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    grand_prize_choice: userTier === 'bachkim' ? grandPrizeChoice : null
+                })
+            });
+            const data = await response.json();
+            
+            if (!response.ok) {
+                showToast(data.error || 'Có lỗi xảy ra', true);
+                isSpinning = false;
+                document.getElementById('spinBtn').style.opacity = '1';
+                document.getElementById('spinBtn').style.animation = 'bounceBtn 2s infinite';
+                return;
+            }
+            
+            // Find which segment won
+            const prizeId = data.prize_id;
+            let targetIndex = segments.findIndex(s => s.id === prizeId);
+            if (targetIndex === -1) targetIndex = 0; // fallback
+            
+            // Calculate stop angle
+            // Segment i has angle from (i * arc) to (i * arc + arc). Center is (i * arc + arc/2).
+            // We want the center of targetIndex to be at 270 degrees (-90 degrees) which is the top pointer.
+            const arcDeg = 360 / segments.length;
+            const centerAngleDeg = targetIndex * arcDeg + arcDeg / 2;
+            
+            // To reach 270 degrees from centerAngleDeg, we need an offset.
+            const targetRotation = 270 - centerAngleDeg;
+            
+            // Add some full spins to make it look cool (e.g. 8 full spins)
+            const extraSpins = 8 * 360;
+            
+            // Add random wiggle within the segment to not stop exactly at center every time
+            const randomWiggle = (Math.random() - 0.5) * (arcDeg * 0.7);
+            
+            // Absolute rotation (must add to currentRotation so we don't spin backwards)
+            // We find the next multiple of 360 that aligns with targetRotation
+            const currentMod = currentRotation % 360;
+            let rotationDiff = targetRotation - currentMod;
+            if (rotationDiff < 0) rotationDiff += 360;
+            
+            currentRotation += rotationDiff + extraSpins + randomWiggle;
+            
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+            
+            setTimeout(() => {
+                showToast(`🎉 ${data.message}`);
+                ticketEl.innerText = data.remaining_tickets;
+                isSpinning = false;
+                document.getElementById('spinBtn').style.opacity = '1';
+                document.getElementById('spinBtn').style.animation = 'bounceBtn 2s infinite';
+                if (data.prize_type !== 'none') {
+                    celebrate();
+                }
+            }, 5200);
+
+        } catch(e) {
+            showToast('Lỗi kết nối', true);
+            isSpinning = false;
+            document.getElementById('spinBtn').style.opacity = '1';
+            document.getElementById('spinBtn').style.animation = 'bounceBtn 2s infinite';
+        }
+    }
+
+    window.onload = function() {
+        loadPrizes();
+        fetchTickets();
+        updateCartCount();
+        updateUserMenu();
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script src="config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - ToolShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .auth-card { background: white; border-radius: 24px; padding: 2.5rem; width: 100%; max-width: 420px; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2); animation: fadeInUp 0.5s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .auth-card h2 { text-align: center; margin-bottom: 2rem; color: #0f172a; }
+        .input-group { margin-bottom: 1.25rem; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #475569; }
+        .password-wrapper { position: relative; }
+        .password-wrapper input { width: 100%; padding: 0.875rem 2.5rem 0.875rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 1rem; transition: all 0.2s; }
+        .password-wrapper input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+        .password-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; transition: color 0.2s; }
+        .password-toggle:hover { color: #6366f1; }
+        .auth-btn { width: 100%; background: linear-gradient(135deg, #6366f1, #ec489a); color: white; border: none; padding: 1rem; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 0.5rem; }
+        .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+        .auth-link { text-align: center; margin-top: 1.5rem; color: #64748b; }
+        .auth-link a { color: #6366f1; text-decoration: none; font-weight: 500; }
+        .back-home { display: block; text-align: center; margin-top: 1rem; color: #94a3b8; text-decoration: none; font-size: 0.875rem; }
+        .toast { position: fixed; bottom: 30px; right: 30px; background: white; padding: 1rem 1.5rem; border-radius: 12px; display: flex; align-items: center; gap: 10px; transform: translateX(400px); transition: transform 0.3s ease; z-index: 1000; }
+        .toast.show { transform: translateX(0); }
+        .toast-success { border-left: 4px solid #10b981; }
+        .toast-error { border-left: 4px solid #ef4444; }
+    
+        /* From Uiverse.io by akshat-patel28 */ 
+        .button-container {
+            display: flex;
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            height: 58px;
+            padding: 0 24px;
+            gap: 25px;
+            align-items: center;
+            border-radius: 29px;
+            box-shadow: 0 4px 15px rgba(236, 72, 154, 0.3);
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all ease-in-out 0.3s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+    
+        /* From Uiverse.io by Lakshay-art */ 
+        .grid {
+          height: 800px;
+          width: 800px;
+          background-image: linear-gradient(to right, #0f0f10 1px, transparent 1px),
+            linear-gradient(to bottom, #0f0f10 1px, transparent 1px);
+          background-size: 1rem 1rem;
+          background-position: center center;
+          position: absolute;
+          z-index: -1;
+          filter: blur(1px);
+        }
+        .white,
+        .border,
+        .darkBorderBg,
+        .glow {
+          max-height: 70px;
+          max-width: 314px;
+          height: 100%;
+          width: 100%;
+          position: absolute;
+          overflow: hidden;
+          z-index: -1;
+          border-radius: 12px;
+          filter: blur(3px);
+        }
+        .input {
+          background-color: #010201;
+          border: none;
+          width: 301px;
+          height: 56px;
+          border-radius: 10px;
+          color: white;
+          padding-inline: 59px;
+          font-size: 18px;
+        }
+        #poda {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .input::placeholder {
+          color: #c0b9c0;
+        }
+        .input:focus {
+          outline: none;
+        }
+        #main:focus-within > #input-mask {
+          display: none;
+        }
+        #input-mask {
+          pointer-events: none;
+          width: 100px;
+          height: 20px;
+          position: absolute;
+          background: linear-gradient(90deg, transparent, black);
+          top: 18px;
+          left: 70px;
+        }
+        #pink-mask {
+          pointer-events: none;
+          width: 30px;
+          height: 20px;
+          position: absolute;
+          background: #cf30aa;
+          top: 10px;
+          left: 5px;
+          filter: blur(20px);
+          opacity: 0.8;
+          transition: all 2s;
+        }
+        #main:hover > #pink-mask {
+          opacity: 0;
+        }
+        .white {
+          max-height: 63px;
+          max-width: 307px;
+          border-radius: 10px;
+          filter: blur(2px);
+        }
+        .white::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(83deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.4);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0) 0%,
+            #a099d8,
+            rgba(0, 0, 0, 0) 8%,
+            rgba(0, 0, 0, 0) 50%,
+            #dfa2da,
+            rgba(0, 0, 0, 0) 58%
+          );
+          transition: all 2s;
+        }
+        .border {
+          max-height: 59px;
+          max-width: 303px;
+          border-radius: 11px;
+          filter: blur(0.5px);
+        }
+        .border::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(70deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          filter: brightness(1.3);
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #1c191c,
+            #402fb5 5%,
+            #1c191c 14%,
+            #1c191c 50%,
+            #cf30aa 60%,
+            #1c191c 64%
+          );
+          transition: all 2s;
+        }
+        .darkBorderBg {
+          max-height: 65px;
+          max-width: 312px;
+        }
+        .darkBorderBg::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(82deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #18116a,
+            rgba(0, 0, 0, 0) 10%,
+            rgba(0, 0, 0, 0) 50%,
+            #6e1b60,
+            rgba(0, 0, 0, 0) 60%
+          );
+          transition: all 2s;
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(262deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(240deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(263deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(250deg);
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(-98deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(-120deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(-97deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(-110deg);
+        }
+        #poda:focus-within > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(442deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .glow::before {
+          transform: translate(-50%, -50%) rotate(420deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .white::before {
+          transform: translate(-50%, -50%) rotate(443deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .border::before {
+          transform: translate(-50%, -50%) rotate(430deg);
+          transition: all 4s;
+        }
+        .glow {
+          overflow: hidden;
+          filter: blur(30px);
+          opacity: 0.4;
+          max-height: 130px;
+          max-width: 354px;
+        }
+        .glow:before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(60deg);
+          position: absolute;
+          width: 999px;
+          height: 999px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #000,
+            #402fb5 5%,
+            #000 38%,
+            #000 50%,
+            #cf30aa 60%,
+            #000 87%
+          );
+          transition: all 2s;
+        }
+        @keyframes rotate {
+          100% {
+            transform: translate(-50%, -50%) rotate(450deg);
+          }
+        }
+        @keyframes leftright {
+          0% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+          49% {
+            transform: translate(250px, 0px);
+            opacity: 0;
+          }
+          80% {
+            transform: translate(-40px, 0px);
+            opacity: 0;
+          }
+          100% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+        }
+        #filter-icon {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          max-height: 40px;
+          max-width: 38px;
+          height: 100%;
+          width: 100%;
+          isolation: isolate;
+          overflow: hidden;
+          border-radius: 10px;
+          background: linear-gradient(180deg, #161329, black, #1d1b4b);
+          border: 1px solid transparent;
+        }
+        .filterBorder {
+          height: 42px;
+          width: 40px;
+          position: absolute;
+          overflow: hidden;
+          top: 7px;
+          right: 7px;
+          border-radius: 10px;
+        }
+        .filterBorder::before {
+          content: "";
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(90deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.35);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 50%,
+            rgba(0, 0, 0, 0) 50%,
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 100%
+          );
+          animation: rotate 4s linear infinite;
+        }
+        #main {
+          position: relative;
+        }
+        #search-icon {
+          position: absolute;
+          left: 20px;
+          top: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <h2>📝 Đăng ký tài khoản</h2>
+    <form id="registerForm">
+        <div class="input-group">
+            <label>Tên đăng nhập</label>
+            <input type="text" id="username" placeholder="Nhập tên đăng nhập" required>
+        </div>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Nhập email" required>
+        </div>
+        <div class="input-group">
+            <label>Mật khẩu</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Xác nhận mật khẩu</label>
+            <div class="password-wrapper">
+                <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+                <i class="fas fa-eye password-toggle" id="toggleConfirmPassword"></i>
+            </div>
+        </div>
+        <button type="submit" class="auth-btn">Đăng ký</button>
+    </form>
+    <p class="auth-link">Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+    <a href="index.html" class="back-home">← Quay lại trang chủ</a>
+</div>
+
+<script>
+    // Toggle password visibility
+    const togglePassword = document.getElementById('togglePassword');
+    const toggleConfirm = document.getElementById('toggleConfirmPassword');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+    
+    if (toggleConfirm && confirmInput) {
+        toggleConfirm.addEventListener('click', function() {
+            const type = confirmInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const submitBtn = document.querySelector('.auth-btn');
+        
+        if (!username || !email || !password) {
+            showToast('Vui lòng nhập đầy đủ thông tin', true);
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            showToast('Mật khẩu xác nhận không khớp', true);
+            return;
+        }
+        
+        if (password.length < 6) {
+            showToast('Mật khẩu phải có ít nhất 6 ký tự', true);
+            return;
+        }
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang xử lý...';
+        
+        try {
+            const response = await apiFetch('/auth/register/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password, password2: confirmPassword })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                showToast('Đăng ký thành công! Chuyển đến trang đăng nhập...');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+            } else {
+                const errorMsg = typeof data === 'object' ? Object.values(data).flat().join(', ') : 'Đăng ký thất bại';
+                showToast(errorMsg, true);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Đăng ký';
+            }
+        } catch (error) {
+            showToast('Không thể kết nối đến server', true);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Đăng ký';
+        }
+    });
+</script>
+</body>
+</html>

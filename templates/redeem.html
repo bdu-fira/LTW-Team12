@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script src="config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm Đổi Thưởng - ToolShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 100;
+        }
+
+        .dropdown.show {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            color: #0f172a;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-radius: 8px;
+        }
+
+        .dropdown a:hover {
+            background: #f1f5f9;
+            color: #6366f1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            text-shadow: 0 4px 15px rgba(245,158,11,0.3);
+        }
+
+        /* Actions */
+        .action-btn {
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(236,72,154,0.3);
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99,102,241,0.5);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-box h3 {
+            margin-bottom: 1rem;
+            color: #6366f1;
+        }
+
+        .footer-box p {
+            color: rgba(255,255,255,0.7);
+            margin: 0.5rem 0;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success { border-left: 4px solid #6366f1; }
+        .toast-error { border-left: 4px solid #ec489a; }
+
+        /* From Uiverse.io by akshat-patel28 */ 
+        .button-container {
+            display: flex;
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            height: 58px;
+            padding: 0 24px;
+            gap: 25px;
+            align-items: center;
+            border-radius: 29px;
+            box-shadow: 0 4px 15px rgba(236, 72, 154, 0.3);
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all ease-in-out 0.3s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+        .cart-badge {
+            background: white;
+            color: #ec489a;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            font-weight: bold;
+        }
+
+        /* Input search Uiverse */
+        .search-container { display:flex; align-items:center; }
+        .search-input {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: white; padding: 10px 20px; border-radius: 20px; width: 250px; outline:none; transition:0.3s;
+        }
+        .search-input:focus { border-color: #ec489a; box-shadow: 0 0 10px rgba(236,72,154,0.5); }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">✨ ToolShop</a>
+    <div class="search-container">
+        <input placeholder="Tìm kiếm sản phẩm..." type="text" id="searchInput" class="search-input" onkeypress="if(event.key === 'Enter') searchProduct()" />
+    </div>
+    <div class="button-container">
+        <button class="button" onclick="window.location.href='index.html'" title="Trang chủ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 1024 1024" fill="currentColor" class="icon"><path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2zM568 868H456V664h112v204zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3h-96.1z"></path></svg>
+        </button>
+        <button class="button" onclick="window.location.href='products.html'" title="Sản phẩm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        </button>
+        <button class="button" onclick="window.location.href='orders.html'" title="Đơn hàng">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        </button>
+        <button class="button" onclick="window.location.href='cart.html'" title="Giỏ hàng" style="position:relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><circle r="1" cy="21" cx="9"></circle><circle r="1" cy="21" cx="20"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="cart-count" class="cart-badge">0</span>
+        </button>
+        <!-- Vòng quay -->
+        <button class="button" onclick="window.location.href='lucky_spin.html'" title="Vòng quay may mắn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path><path d="M2 12h20"></path><path d="M4.93 4.93l14.14 14.14"></path><path d="M19.07 4.93L4.93 19.07"></path></svg>
+        </button>
+        <div class="user-menu" id="userMenu">
+            <button class="button" title="Tài khoản">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5ZM8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"></path></svg>
+            </button>
+            <div class="dropdown" id="dropdown" style="top: 130%; right: 0;">
+                <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #ec489a; font-weight: 700; cursor:pointer;" id="userName" onclick="if(this.innerText.includes('Đăng nhập')) window.location.href='login.html'">🔑 Đăng nhập</div>
+                <a href="profile.html">👤 Thông tin cá nhân</a>
+                <a href="lucky_spin.html">🎡 Vòng quay may mắn</a>
+                <a href="redeem.html">🎁 Trạm đổi thưởng</a>
+                <a href="orders.html">📋 Đơn hàng của tôi</a>
+                <a href="seller_dashboard.html" id="sellerLink" style="display:none;color:#10b981;font-weight:600;">🏪 Kênh Người Bán</a>
+                <a href="admin.html" id="adminLink" style="display:none;color:#6366f1;font-weight:600;">⚡ Quản trị Admin</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1 class="page-title">🎁 Trạm Đổi Thưởng</h1>
+    <p style="text-align:center; color: #64748b; margin-bottom: 20px;">Dùng điểm tích lũy của bạn để đổi lấy mã giảm giá hoặc quà tặng độc quyền.</p>
+    
+    <div style="text-align:center; margin-bottom: 30px; font-size: 18px;">
+        <span style="background: #fbbf24; color: #78350f; padding: 10px 20px; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            Điểm của bạn: <span id="myPoints">Đang tải...</span> ⭐
+        </span>
+        <span style="background: #e2e8f0; color: #334155; padding: 10px 20px; border-radius: 30px; font-weight: bold; margin-left: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            Hạng: <span id="myTier">Đang tải...</span>
+        </span>
+    </div>
+
+    <div id="redeem-content" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        <p style="grid-column: 1/-1; text-align:center;">Đang tải phần thưởng...</p>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>✨ ToolShop</h3>
+            <p>Website bán dụng cụ học tập và văn phòng phẩm chất lượng hàng đầu Việt Nam.</p>
+        </div>
+        <div class="footer-box">
+            <h3>Hỗ trợ khách hàng</h3>
+            <p>📞 Hotline: 0399881064</p>
+            <p>📧 Email: 24050034@student.bdu.edu.vn</p>
+            <p>💬 Chat trực tuyến: 8:00 - 21:00</p>
+        </div>
+        <div class="footer-box">
+            <h3>Địa chỉ</h3>
+            <p>📍 123 Đường Nguyễn Huệ, Quận 1</p>
+            <p>🏢 TP. Hồ Chí Minh, Việt Nam</p>
+        </div>
+    </div>
+    <p class="copyright">© 2026 ToolShop. All rights reserved. | Thiết kế bởi ToolShop Team</p>
+</footer>
+
+<script>
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    function getSessionId() {
+        let sessionId = localStorage.getItem('session_id');
+        if (!sessionId) {
+            sessionId = 'session_' + Date.now();
+            localStorage.setItem('session_id', sessionId);
+        }
+        return sessionId;
+    }
+
+    async function getCart() {
+        const sessionId = getSessionId();
+        try {
+            const response = await fetch(`${API_BASE_URL}/my-cart/?session_id=${sessionId}`);
+            return await response.json();
+        } catch (error) {
+            return [];
+        }
+    }
+
+    async function updateCartCount() {
+        const cart = await getCart();
+        const total = Array.isArray(cart) ? cart.reduce((sum, item) => sum + (item.quantity || 1), 0) : 0;
+        const el = document.getElementById("cart-count");
+        if (el) el.innerHTML = total;
+    }
+
+    function searchProduct() {
+        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        if (keyword) window.location.href = `products.html?search=${encodeURIComponent(keyword)}`;
+    }
+
+    function updateUserMenu() {
+        const user = localStorage.getItem('user');
+        const token = localStorage.getItem('token');
+        const userNameSpan = document.getElementById('userName');
+        const dropdown = document.getElementById('dropdown');
+        const userMenu = document.getElementById('userMenu');
+        
+        if (user && token) {
+            userNameSpan.innerHTML = `👤 ${user} ▼`;
+            userNameSpan.style.cursor = 'pointer';
+            userMenu.onclick = (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('show');
+            };
+        } else {
+            userNameSpan.innerHTML = '🔑 Đăng nhập';
+            userNameSpan.style.cursor = 'pointer';
+            userMenu.onclick = () => window.location.href='login.html';
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        localStorage.removeItem('email');
+        localStorage.removeItem('joinDate');
+        showToast('Đã đăng xuất');
+        setTimeout(() => window.location.href = 'index.html', 1000);
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.closest('.user-menu')) {
+            const dropdown = document.getElementById('dropdown');
+            if (dropdown) dropdown.classList.remove('show');
+        }
+    };
+
+    let currentPoints = 0;
+    let currentTier = "Mới lập";
+    const tiers = ['Mới lập', 'Đồng', 'Bạc', 'Vàng', 'Bạch Kim'];
+
+    async function loadRedeemData() {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            document.getElementById('redeem-content').innerHTML = `
+                <div style="grid-column: 1/-1; text-align:center; padding:3rem; background:white; border-radius:24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+                    <div style="font-size:4rem; margin-bottom: 1rem;">🔒</div>
+                    <h3 style="margin:1rem 0; font-size: 1.5rem; color:#0f172a;">Vui lòng đăng nhập</h3>
+                    <p style="color:#64748b; margin-bottom:2rem;">Đăng nhập để xem trạm đổi thưởng và các ưu đãi dành riêng cho bạn</p>
+                    <a href="login.html?redirect=redeem.html" class="action-btn" style="text-decoration:none; display:inline-block; padding: 12px 30px;">Đăng nhập ngay</a>
+                </div>
+            `;
+            return;
+        }
+
+        try {
+            const profileRes = await fetch(`${API_BASE_URL}/my-profile/`, {
+                headers: { 'Authorization': `Token ${token}` }
+            });
+            if(profileRes.ok) {
+                const pData = await profileRes.json();
+                currentPoints = pData.points || 0;
+                currentTier = pData.tier || 'Mới lập';
+                document.getElementById('myPoints').innerText = currentPoints.toLocaleString();
+                document.getElementById('myTier').innerText = currentTier;
+            }
+
+            const listRes = await fetch(`${API_BASE_URL}/redeem/`);
+            const items = await listRes.json();
+            
+            const container = document.getElementById('redeem-content');
+            if (items.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">Hiện chưa có phần thưởng nào để đổi.</p>`;
+                return;
+            }
+
+            let html = '';
+            items.forEach(item => {
+                const userTierIdx = tiers.indexOf(currentTier);
+                const reqTierIdx = tiers.indexOf(item.min_tier);
+                
+                const notEnoughPoints = currentPoints < item.points_required;
+                const notEnoughTier = userTierIdx < reqTierIdx;
+                
+                const disabled = notEnoughPoints || notEnoughTier;
+                let lockMsg = '';
+                if(notEnoughTier) lockMsg = `⚠️ Yêu cầu Hạng ${item.min_tier} trở lên`;
+                else if(notEnoughPoints) lockMsg = `⚠️ Còn thiếu ${item.points_required - currentPoints} điểm`;
+
+                html += `
+                    <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align:center; border: 2px solid ${disabled ? '#e2e8f0' : '#ec489a'}; opacity: ${disabled ? '0.7' : '1'}; position: relative; overflow: hidden; transition: all 0.3s;">
+                        ${disabled ? '<div style="position:absolute; top:0; left:0; right:0; background:#fca5a5; color:white; font-size:12px; padding:6px; font-weight:bold;">' + lockMsg + '</div>' : ''}
+                        
+                        <div style="font-size:48px; margin-top: ${disabled ? '20px' : '0'}; text-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                            ${item.item_type === 'coupon' ? '🎫' : '🎁'}
+                        </div>
+                        <h3 style="margin: 15px 0 10px; color:#334155; font-size: 1.2rem;">${item.name}</h3>
+                        ${item.item_type === 'coupon' ? '<p style="color:#10b981; font-weight:bold; font-size:18px;">Giảm ' + item.coupon_discount + '%</p>' : ''}
+                        ${item.item_type === 'product' ? '<p style="color:#6366f1; font-weight:bold;">Sản phẩm: ' + item.product_name + '</p>' : ''}
+                        
+                        <div style="margin: 20px 0; font-size: 22px; font-weight: bold; color:#f59e0b;">
+                            ⭐ ${item.points_required.toLocaleString()} điểm
+                        </div>
+                        
+                        <button class="action-btn" style="width:100%; border:none; ${disabled ? 'background:#94a3b8; pointer-events:none;' : ''}" onclick="redeemItem(${item.id})">
+                            ${disabled ? 'Chưa đủ điều kiện' : 'ĐỔI NGAY'}
+                        </button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    async function redeemItem(id) {
+        if(!confirm("Bạn có chắc muốn đổi món quà này?")) return;
+        const token = localStorage.getItem('token');
+        try {
+            const response = await fetch(`${API_BASE_URL}/redeem/${id}/`, {
+                method: 'POST',
+                headers: { 'Authorization': `Token ${token}`, 'Content-Type': 'application/json' }
+            });
+            const data = await response.json();
+            if(response.ok) {
+                showToast(`🎉 ${data.message}`);
+                loadRedeemData(); // reload
+            } else {
+                showToast(data.error || 'Lỗi đổi thưởng', true);
+            }
+        } catch(e) {
+            showToast('Lỗi kết nối', true);
+        }
+    }
+
+    window.onload = function() {
+        updateCartCount();
+        loadRedeemData();
+        updateUserMenu();
+    };
+</script>
+</body>
+</html>

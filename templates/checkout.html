@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - ToolShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        /* Checkout Container */
+        .checkout-wrapper {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Steps */
+        .checkout-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+
+        .step.active:not(:last-child)::after,
+        .step.completed:not(:last-child)::after {
+            background: linear-gradient(90deg, #6366f1, #ec489a);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #64748b;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+            transform: scale(1.1);
+        }
+
+        .step.completed .step-number {
+            background: #10b981;
+            color: white;
+        }
+
+        .step.completed .step-number i {
+            font-size: 1rem;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .step.active .step-label {
+            color: #6366f1;
+            font-weight: 600;
+        }
+
+        .step.completed .step-label {
+            color: #10b981;
+        }
+
+        /* Sections */
+        .checkout-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            animation: scaleIn 0.4s ease;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #0f172a;
+        }
+
+        /* Address Cards */
+        .address-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .address-card:hover {
+            border-color: #6366f1;
+            background: #f8fafc;
+        }
+
+        .address-card.selected {
+            border-color: #6366f1;
+            background: #eff6ff;
+        }
+
+        .address-card .name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .address-card .phone {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .address-card .address {
+            color: #475569;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-add-address {
+            width: 100%;
+            padding: 1rem;
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: center;
+            color: #6366f1;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-add-address:hover {
+            background: #eff6ff;
+            border-color: #6366f1;
+        }
+
+        /* Address Form */
+        .address-form {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .address-form.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        /* Shipping & Payment Methods */
+        .shipping-method, .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .shipping-method:hover, .payment-method:hover {
+            border-color: #6366f1;
+            background: #f8fafc;
+        }
+
+        .shipping-method.selected, .payment-method.selected {
+            border-color: #6366f1;
+            background: #eff6ff;
+        }
+
+        .shipping-method input, .payment-method input {
+            margin-right: 0.5rem;
+        }
+
+        .shipping-method .icon, .payment-method .icon {
+            font-size: 1.5rem;
+            width: 40px;
+        }
+
+        .shipping-method .info, .payment-method .info {
+            flex: 1;
+        }
+
+        .shipping-method .info strong, .payment-method .info strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .shipping-method .info p, .payment-method .info p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .shipping-method .price, .payment-method .price {
+            font-weight: 600;
+            color: #6366f1;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-items {
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item .name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .order-item .name img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .order-total {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .total-row.grand-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #6366f1;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+        }
+
+        /* Buttons */
+        .btn-prev, .btn-next, .btn-submit {
+            padding: 0.875rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-prev {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-prev:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-next, .btn-submit {
+            background: linear-gradient(135deg, #6366f1, #ec489a);
+            color: white;
+        }
+
+        .btn-next:hover, .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast-success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast-error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Coupon */
+        .coupon-box {
+            display: flex; gap: 0.75rem; margin: 1rem 0;
+        }
+        .coupon-input {
+            flex: 1; padding: 0.75rem 1rem; border: 1px solid #e2e8f0;
+            border-radius: 12px; font-size: 0.875rem; outline: none;
+            text-transform: uppercase; letter-spacing: 1px; transition: all 0.2s;
+        }
+        .coupon-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+        .coupon-btn {
+            padding: 0.75rem 1.25rem; background: linear-gradient(135deg, #6366f1, #ec489a);
+            color: white; border: none; border-radius: 12px; cursor: pointer;
+            font-weight: 600; font-size: 0.875rem; transition: all 0.2s; white-space: nowrap;
+        }
+        .coupon-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+        .coupon-result { font-size: 0.85rem; padding: 0.5rem 0.75rem; border-radius: 8px; display: none; }
+        .coupon-result.success { background: #dcfce7; color: #166534; display: block; }
+        .coupon-result.error { background: #fee2e2; color: #991b1b; display: block; }
+        .discount-row { color: #10b981; font-weight: 600; }
+        /* Saved address badge */
+        .address-saved-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: #dcfce7; color: #166534; font-size: 0.75rem;
+            font-weight: 600; padding: 3px 10px; border-radius: 100px; margin-left: 0.5rem;
+        }
+        .address-card-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .btn-use-addr { font-size: 0.75rem; padding: 4px 12px; background: #6366f1; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .btn-del-addr { font-size: 0.75rem; padding: 4px 12px; background: #fee2e2; color: #991b1b; border: none; border-radius: 8px; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .checkout-steps {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            .step {
+                flex: auto;
+                min-width: 80px;
+            }
+        }
+    
+        /* From Uiverse.io by akshat-patel28 */ 
+        .button-container {
+            display: flex;
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            height: 58px;
+            padding: 0 24px;
+            gap: 25px;
+            align-items: center;
+            border-radius: 29px;
+            box-shadow: 0 4px 15px rgba(236, 72, 154, 0.3);
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all ease-in-out 0.3s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+    
+        /* From Uiverse.io by Lakshay-art */ 
+        .grid {
+          height: 800px;
+          width: 800px;
+          background-image: linear-gradient(to right, #0f0f10 1px, transparent 1px),
+            linear-gradient(to bottom, #0f0f10 1px, transparent 1px);
+          background-size: 1rem 1rem;
+          background-position: center center;
+          position: absolute;
+          z-index: -1;
+          filter: blur(1px);
+        }
+        .white,
+        .border,
+        .darkBorderBg,
+        .glow {
+          max-height: 70px;
+          max-width: 314px;
+          height: 100%;
+          width: 100%;
+          position: absolute;
+          overflow: hidden;
+          z-index: -1;
+          border-radius: 12px;
+          filter: blur(3px);
+        }
+        .input {
+          background-color: #010201;
+          border: none;
+          width: 301px;
+          height: 56px;
+          border-radius: 10px;
+          color: white;
+          padding-inline: 59px;
+          font-size: 18px;
+        }
+        #poda {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .input::placeholder {
+          color: #c0b9c0;
+        }
+        .input:focus {
+          outline: none;
+        }
+        #main:focus-within > #input-mask {
+          display: none;
+        }
+        #input-mask {
+          pointer-events: none;
+          width: 100px;
+          height: 20px;
+          position: absolute;
+          background: linear-gradient(90deg, transparent, black);
+          top: 18px;
+          left: 70px;
+        }
+        #pink-mask {
+          pointer-events: none;
+          width: 30px;
+          height: 20px;
+          position: absolute;
+          background: #cf30aa;
+          top: 10px;
+          left: 5px;
+          filter: blur(20px);
+          opacity: 0.8;
+          transition: all 2s;
+        }
+        #main:hover > #pink-mask {
+          opacity: 0;
+        }
+        .white {
+          max-height: 63px;
+          max-width: 307px;
+          border-radius: 10px;
+          filter: blur(2px);
+        }
+        .white::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(83deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.4);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0) 0%,
+            #a099d8,
+            rgba(0, 0, 0, 0) 8%,
+            rgba(0, 0, 0, 0) 50%,
+            #dfa2da,
+            rgba(0, 0, 0, 0) 58%
+          );
+          transition: all 2s;
+        }
+        .border {
+          max-height: 59px;
+          max-width: 303px;
+          border-radius: 11px;
+          filter: blur(0.5px);
+        }
+        .border::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(70deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          filter: brightness(1.3);
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #1c191c,
+            #402fb5 5%,
+            #1c191c 14%,
+            #1c191c 50%,
+            #cf30aa 60%,
+            #1c191c 64%
+          );
+          transition: all 2s;
+        }
+        .darkBorderBg {
+          max-height: 65px;
+          max-width: 312px;
+        }
+        .darkBorderBg::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(82deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #18116a,
+            rgba(0, 0, 0, 0) 10%,
+            rgba(0, 0, 0, 0) 50%,
+            #6e1b60,
+            rgba(0, 0, 0, 0) 60%
+          );
+          transition: all 2s;
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(262deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(240deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(263deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(250deg);
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(-98deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(-120deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(-97deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(-110deg);
+        }
+        #poda:focus-within > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(442deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .glow::before {
+          transform: translate(-50%, -50%) rotate(420deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .white::before {
+          transform: translate(-50%, -50%) rotate(443deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .border::before {
+          transform: translate(-50%, -50%) rotate(430deg);
+          transition: all 4s;
+        }
+        .glow {
+          overflow: hidden;
+          filter: blur(30px);
+          opacity: 0.4;
+          max-height: 130px;
+          max-width: 354px;
+        }
+        .glow:before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(60deg);
+          position: absolute;
+          width: 999px;
+          height: 999px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #000,
+            #402fb5 5%,
+            #000 38%,
+            #000 50%,
+            #cf30aa 60%,
+            #000 87%
+          );
+          transition: all 2s;
+        }
+        @keyframes rotate {
+          100% {
+            transform: translate(-50%, -50%) rotate(450deg);
+          }
+        }
+        @keyframes leftright {
+          0% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+          49% {
+            transform: translate(250px, 0px);
+            opacity: 0;
+          }
+          80% {
+            transform: translate(-40px, 0px);
+            opacity: 0;
+          }
+          100% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+        }
+        #filter-icon {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          max-height: 40px;
+          max-width: 38px;
+          height: 100%;
+          width: 100%;
+          isolation: isolate;
+          overflow: hidden;
+          border-radius: 10px;
+          background: linear-gradient(180deg, #161329, black, #1d1b4b);
+          border: 1px solid transparent;
+        }
+        .filterBorder {
+          height: 42px;
+          width: 40px;
+          position: absolute;
+          overflow: hidden;
+          top: 7px;
+          right: 7px;
+          border-radius: 10px;
+        }
+        .filterBorder::before {
+          content: "";
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(90deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.35);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 50%,
+            rgba(0, 0, 0, 0) 50%,
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 100%
+          );
+          animation: rotate 4s linear infinite;
+        }
+        #main {
+          position: relative;
+        }
+        #search-icon {
+          position: absolute;
+          left: 20px;
+          top: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">✨ ToolShop</a>
+</header>
+
+<div class="checkout-wrapper">
+    
+
+    <!-- Step 1: Địa chỉ -->
+    <div id="step1Content" class="checkout-section active">
+        <div class="section-title">
+            <i class="fas fa-map-marker-alt" style="color:#6366f1;"></i>
+            <span>Địa chỉ nhận hàng</span>
+        </div>
+        <div id="addressList"></div>
+        <button class="btn-add-address" id="addAddressBtn">
+            <i class="fas fa-plus"></i> Thêm địa chỉ mới
+        </button>
+        <div id="addressForm" class="address-form">
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input type="text" id="fullName" placeholder="Nhập họ tên">
+            </div>
+            <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="tel" id="phone" placeholder="Nhập số điện thoại">
+            </div>
+            <div class="form-group">
+                <label>Email (Nhận xác nhận đơn)</label>
+                <input type="email" id="email" placeholder="Nhập email của bạn">
+            </div>
+            <div class="form-group">
+                <label>Địa chỉ</label>
+                <input type="text" id="street" placeholder="Số nhà, tên đường">
+            </div>
+            <div class="form-group">
+                <label>Thành phố</label>
+                <input type="text" id="city" placeholder="Thành phố / Tỉnh">
+            </div>
+            <div class="button-group">
+                <button class="btn-prev" onclick="cancelAddress()">Hủy</button>
+                <button class="btn-next" onclick="saveAddress()">Lưu địa chỉ</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Step 2: Vận chuyển -->
+    <div id="step2Content" class="checkout-section active">
+        <div class="section-title">
+            <i class="fas fa-truck" style="color:#6366f1;"></i>
+            <span>Phương thức vận chuyển</span>
+        </div>
+        <div class="shipping-method" onclick="selectShipping('standard')">
+            <input type="radio" name="shipping" value="standard" checked>
+            <div class="icon"><i class="fas fa-box"></i></div>
+            <div class="info">
+                <strong>Giao hàng tiêu chuẩn</strong>
+                <p>2-5 ngày làm việc</p>
+            </div>
+            <div class="price">30,000đ</div>
+        </div>
+        <div class="shipping-method" onclick="selectShipping('express')">
+            <input type="radio" name="shipping" value="express">
+            <div class="icon"><i class="fas fa-bolt"></i></div>
+            <div class="info">
+                <strong>Giao hàng nhanh</strong>
+                <p>1-2 ngày làm việc</p>
+            </div>
+            <div class="price">50,000đ</div>
+        </div>
+        <div class="shipping-method" onclick="selectShipping('same-day')">
+            <input type="radio" name="shipping" value="same-day">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div class="info">
+                <strong>Giao hàng trong ngày</strong>
+                <p>Trong vòng 4 giờ (nội thành)</p>
+            </div>
+            <div class="price">80,000đ</div>
+        </div>
+        
+    </div>
+
+    <!-- Step 3: Thanh toán -->
+    <div id="step3Content" class="checkout-section active">
+        <div class="section-title">
+            <i class="fas fa-credit-card" style="color:#6366f1;"></i>
+            <span>Phương thức thanh toán</span>
+        </div>
+        <div class="payment-method" onclick="selectPayment('cod')">
+            <input type="radio" name="payment" value="cod" checked>
+            <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+            <div class="info">
+                <strong>Thanh toán khi nhận hàng (COD)</strong>
+                <p>Trả tiền mặt khi nhận hàng</p>
+            </div>
+        </div>
+        <div class="payment-method" onclick="selectPayment('bank')">
+            <input type="radio" name="payment" value="bank">
+            <div class="icon"><i class="fas fa-university"></i></div>
+            <div class="info">
+                <strong>Chuyển khoản ngân hàng</strong>
+                <p>Vietcombank, Techcombank, BIDV</p>
+            </div>
+        </div>
+        <div class="payment-method" onclick="selectPayment('momo')">
+            <input type="radio" name="payment" value="momo">
+            <div class="icon"><i class="fas fa-wallet"></i></div>
+            <div class="info">
+                <strong>Ví MoMo</strong>
+                <p>Thanh toán qua ví điện tử</p>
+            </div>
+        </div>
+        <div class="payment-method" onclick="selectPayment('vnpay')">
+            <input type="radio" name="payment" value="vnpay">
+            <div class="icon"><i class="fas fa-qrcode"></i></div>
+            <div class="info">
+                <strong>VNPay</strong>
+                <p>Thẻ ATM, Visa, Mastercard</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Step 4: Xác nhận -->
+    <div id="step4Content" class="checkout-section active">
+        <div class="section-title">
+            <i class="fas fa-check-circle" style="color:#10b981;"></i>
+            <span>Xác nhận đơn hàng</span>
+        </div>
+        <div class="order-summary">
+            <div class="order-items" id="orderItems"></div>
+            
+            <!-- Mã giảm giá -->
+            <div style="margin-bottom:1rem;">
+                <div style="font-weight:600;margin-bottom:0.5rem;">🎟️ Mã giảm giá</div>
+                <div class="coupon-box">
+                    <input type="text" id="couponInput" class="coupon-input" placeholder="Nhập mã giảm giá (VD: SALE50)">
+                    <button class="coupon-btn" onclick="applyCoupon()">Áp dụng</button>
+                </div>
+                <div id="couponResult" class="coupon-result"></div>
+            </div>
+<div class="order-total">
+                <div class="total-row">
+                    <span>Tạm tính:</span>
+                    <span id="subtotal">0đ</span>
+                </div>
+                <div class="total-row">
+                    <span>Phí vận chuyển:</span>
+                    <span id="shippingFee">0đ</span>
+                </div>
+                
+                <div class="total-row discount-row" id="discountRow" style="display:none;">
+                    <span>🎟️ Giảm giá:</span>
+                    <span id="discountAmount">0đ</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Tổng cộng:</span>
+                    <span id="totalAmount">0đ</span>
+                </div>
+            </div>
+        </div>
+        <div class="button-group">
+            <button class="btn-submit" id="submitOrder" style="width: 100%;">Đặt hàng ngay</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // API_BASE_URL từ config.js
+    let cartItems = [];
+    let selectedAddress = null;
+    let selectedShipping = 'standard';
+    let selectedPayment = 'cod';
+    let shippingFees = { standard: 30000, express: 50000, 'same-day': 80000 };
+    let subtotal = 0;
+
+    // ===== MÃ GIẢM GIÁ =====
+    let discountPercent = 0;
+    let appliedCoupon = '';
+
+    async function applyCoupon() {
+        const code = document.getElementById('couponInput').value.trim().toUpperCase();
+        const resultEl = document.getElementById('couponResult');
+        const btn = document.querySelector('.coupon-btn');
+        if (!code) { resultEl.textContent = 'Vui lòng nhập mã giảm giá'; resultEl.className = 'coupon-result error'; return; }
+
+        btn.textContent = 'Đang kiểm tra...';
+        btn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/coupons/check/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+                body: JSON.stringify({ code })
+            });
+            const data = await res.json();
+            if (res.ok && data.valid) {
+                discountPercent = data.discount_percent;
+                appliedCoupon = code;
+                resultEl.textContent = `✅ ${data.message || 'Áp dụng thành công! Giảm ' + discountPercent + '%'}`;
+                resultEl.className = 'coupon-result success';
+            } else {
+                discountPercent = 0;
+                appliedCoupon = '';
+                resultEl.textContent = '❌ ' + (data.error || 'Mã không hợp lệ');
+                resultEl.className = 'coupon-result error';
+            }
+            updateOrderSummary();
+        } catch(e) {
+            resultEl.textContent = '❌ Không kết nối được server';
+            resultEl.className = 'coupon-result error';
+        } finally {
+            btn.textContent = 'Áp dụng';
+            btn.disabled = false;
+        }
+    }
+
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    function getSessionId() {
+        let sessionId = localStorage.getItem('session_id');
+        if (!sessionId) {
+            sessionId = 'session_' + Date.now();
+            localStorage.setItem('session_id', sessionId);
+        }
+        return sessionId;
+    }
+
+    async function getCart() {
+        const sessionId = getSessionId();
+        try {
+            const response = await fetch(`${API_BASE_URL}/my-cart/?session_id=${sessionId}`, { headers: { 'ngrok-skip-browser-warning': 'true' } });
+            return await response.json();
+        } catch (error) {
+            return [];
+        }
+    }
+
+    async function loadCart() {
+        cartItems = await getCart();
+        subtotal = cartItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+        updateOrderSummary();
+        renderOrderItems();
+    }
+
+    function renderOrderItems() {
+        const container = document.getElementById('orderItems');
+        if (!container) return;
+        
+        container.innerHTML = cartItems.map(item => `
+            <div class="order-item">
+                <div class="name">
+                    <img src="${getImageUrl(item.product.image)}" 
+                         onerror="this.src='https://placehold.co/40x40'">
+                    <span>${item.product.name} x ${item.quantity}</span>
+                </div>
+                <span>${(item.product.price * item.quantity).toLocaleString()}đ</span>
+            </div>
+        `).join('');
+    }
+
+    function updateOrderSummary() {
+        const shipping = shippingFees[selectedShipping];
+        const discountAmt = Math.round(subtotal * discountPercent / 100);
+        const total = subtotal + shipping - discountAmt;
+        document.getElementById('subtotal').innerHTML = subtotal.toLocaleString() + 'đ';
+        document.getElementById('shippingFee').innerHTML = shipping.toLocaleString() + 'đ';
+        document.getElementById('totalAmount').innerHTML = total.toLocaleString() + 'đ';
+        const discountRow = document.getElementById('discountRow');
+        const discountAmtEl = document.getElementById('discountAmount');
+        if (discountAmt > 0 && discountRow && discountAmtEl) {
+            discountRow.style.display = 'flex';
+            discountAmtEl.textContent = '-' + discountAmt.toLocaleString() + 'đ';
+        } else if (discountRow) {
+            discountRow.style.display = 'none';
+        }
+    }
+
+    function selectShipping(type) {
+        selectedShipping = type;
+        document.querySelectorAll('.shipping-method').forEach(el => el.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+        event.currentTarget.querySelector('input').checked = true;
+        updateOrderSummary();
+    }
+
+    function selectPayment(type) {
+        selectedPayment = type;
+        document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+        event.currentTarget.querySelector('input').checked = true;
+    }
+
+    function saveAddress() {
+        const fullName = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const street = document.getElementById('street').value;
+        const city = document.getElementById('city').value;
+        
+        if (fullName && phone && email && street && city) {
+            selectedAddress = { fullName, phone, email, street, city };
+            // Lưu vào localStorage (danh sách địa chỉ)
+            let addresses = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
+            const exists = addresses.find(a => a.street === street && a.city === city);
+            if (!exists) {
+                addresses.unshift({ fullName, phone, email, street, city, id: Date.now() });
+                if (addresses.length > 5) addresses = addresses.slice(0, 5);
+                localStorage.setItem('savedAddresses', JSON.stringify(addresses));
+            }
+            renderAddressList(addresses);
+            document.getElementById('addressForm').classList.remove('active');
+            showToast('Đã lưu địa chỉ');
+            
+        } else {
+            showToast('Vui lòng nhập đầy đủ thông tin', true);
+        }
+    }
+
+    function renderAddressList(addresses) {
+        const container = document.getElementById('addressList');
+        if (!addresses || addresses.length === 0) { container.innerHTML = ''; return; }
+        container.innerHTML = addresses.map((addr, idx) => `
+            <div class="address-card ${idx === 0 ? 'selected' : ''}" onclick="selectSavedAddress(${idx})">
+                <div class="name">${addr.fullName} ${idx === 0 ? '<span class="address-saved-badge">✓ Mặc định</span>' : ''}</div>
+                <div class="phone">📞 ${addr.phone}</div>
+                <div class="phone">✉️ ${addr.email || 'Không có email'}</div>
+                <div class="address">📍 ${addr.street}, ${addr.city}</div>
+                <div class="address-card-actions">
+                    <button class="btn-use-addr" onclick="event.stopPropagation();selectSavedAddress(${idx})">Dùng địa chỉ này</button>
+                    <button class="btn-del-addr" onclick="event.stopPropagation();deleteAddress(${idx})">Xóa</button>
+                </div>
+            </div>
+        `).join('');
+        // Tự chọn địa chỉ đầu tiên
+        selectSavedAddress(0, false);
+    }
+
+    function selectSavedAddress(idx, showToastMsg = true) {
+        const addresses = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
+        if (!addresses[idx]) return;
+        selectedAddress = addresses[idx];
+        document.querySelectorAll('.address-card').forEach((el, i) => {
+            el.classList.toggle('selected', i === idx);
+        });
+        if (showToastMsg) showToast('Đã chọn địa chỉ: ' + selectedAddress.street);
+    }
+
+    function deleteAddress(idx) {
+        let addresses = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
+        addresses.splice(idx, 1);
+        localStorage.setItem('savedAddresses', JSON.stringify(addresses));
+        selectedAddress = addresses[0] || null;
+        renderAddressList(addresses);
+        showToast('Đã xóa địa chỉ');
+    }
+
+    function cancelAddress() {
+        document.getElementById('addressForm').classList.remove('active');
+    }
+
+    async function loadSavedAddresses() {
+        const addresses = JSON.parse(localStorage.getItem('savedAddresses') || '[]');
+        
+        // Fetch default address from profile if logged in
+        const token = localStorage.getItem('token');
+        if (token) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/my-profile/`, {
+                    headers: { 'Authorization': `Token ${token}`, 'ngrok-skip-browser-warning': 'true' }
+                });
+                const data = await res.json();
+                if (data.default_address) {
+                    const addressParts = data.default_address.split(',');
+                    const street = addressParts[0] ? addressParts[0].trim() : '';
+                    const city = addressParts.slice(1).join(',').trim();
+                    const exists = addresses.find(a => a.street === street && a.city === city);
+                    if (!exists) {
+                        addresses.unshift({
+                            fullName: data.username,
+                            phone: '',
+                            email: data.email,
+                            street: street,
+                            city: city,
+                            id: Date.now()
+                        });
+                        if (addresses.length > 5) addresses.length = 5;
+                        localStorage.setItem('savedAddresses', JSON.stringify(addresses));
+                    }
+                }
+            } catch(e) {}
+        }
+        
+        renderAddressList(addresses);
+    }
+
+    async function placeOrder() {
+        const token = localStorage.getItem('token');
+        const user = localStorage.getItem('user');
+        
+        if (!token || !user) {
+            showToast('Vui lòng đăng nhập để thanh toán', true);
+            setTimeout(() => window.location.href = `login.html?redirect=checkout.html`, 1500);
+            return;
+        }
+        
+        if (!selectedAddress) {
+            showToast('Vui lòng chọn địa chỉ nhận hàng', true);
+            
+            return;
+        }
+        
+        const sessionId = getSessionId();
+        const submitBtn = document.getElementById('submitOrder');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading-spinner"></span> Đang xử lý...';
+        
+        try {
+            const response = await fetch(`${API_BASE_URL}/orders/checkout/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Token ${token}`,
+                    'ngrok-skip-browser-warning': 'true'
+                },
+                body: JSON.stringify({
+                    customer_name: selectedAddress.fullName,
+                    email: selectedAddress.email || localStorage.getItem('email') || `${user}@toolshop.com`,
+                    address: `${selectedAddress.street}, ${selectedAddress.city}`,
+                    phone: selectedAddress.phone,
+                    session_id: sessionId,
+                    shipping_method: selectedShipping,
+                    payment_method: selectedPayment,
+                    coupon_code: appliedCoupon
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                showToast(data.message || 'Đặt hàng thành công!');
+                localStorage.removeItem('session_id');
+                setTimeout(() => window.location.href = 'orders.html', 2000);
+            } else {
+                showToast(data.error || 'Đặt hàng thất bại', true);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Đặt hàng ngay';
+            }
+        } catch (error) {
+            showToast('Không thể kết nối đến server', true);
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Đặt hàng ngay';
+        }
+    }
+
+    // Event listeners
+    document.getElementById('submitOrder').onclick = placeOrder;
+    document.getElementById('addAddressBtn').onclick = () => {
+        document.getElementById('addressForm').classList.add('active');
+    };
+
+    // Load data
+    document.addEventListener('DOMContentLoaded', async () => {
+        await loadCart();
+        if (cartItems.length === 0) {
+            showToast('Giỏ hàng trống', true);
+            setTimeout(() => window.location.href = 'products.html', 1500);
+        }
+        loadSavedAddresses();
+        
+        const user = localStorage.getItem('user');
+        const email = localStorage.getItem('email');
+        if (user) {
+            document.getElementById('fullName').value = user;
+        }
+        if (email) {
+            document.getElementById('email').value = email;
+        }
+    });
+</script>
+</body>
+</html>

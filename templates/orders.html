@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script src="config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn hàng - ToolShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; }
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #6366f1, #ec489a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .search-box { display: flex; gap: 0.5rem; background: rgba(255,255,255,0.1); border-radius: 100px; padding: 0.4rem 0.4rem 0.4rem 1rem; }
+        .search-box input { background: transparent; border: none; color: white; padding: 0.5rem; outline: none; width: 280px; }
+        .search-box button { background: linear-gradient(135deg, #6366f1, #ec489a); border: none; color: white; cursor: pointer; padding: 0.5rem 1.2rem; border-radius: 100px; }
+
+        .cart-badge { background: linear-gradient(135deg, #ec489a, #6366f1); color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.7rem; margin-left: 5px; }
+        .user-menu { position: relative; cursor: pointer; }
+        .user-name { color: white; font-weight: 500; }
+        .dropdown { position: absolute; top: 100%; right: 0; background: white; min-width: 200px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: none; z-index: 100; }
+        .dropdown.show { display: block; }
+        .dropdown a { display: block; padding: 12px 16px; color: #0f172a; text-decoration: none; }
+        .dropdown a:hover { background: #f1f5f9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+        .page-title { font-size: 2rem; margin-bottom: 2rem; }
+        .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        .order-card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: all 0.2s; }
+        .order-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .order-header { display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+        .order-id { font-weight: 700; color: #6366f1; }
+        .order-status { padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .status-pending { background: #fef9c3; color: #854d0e; }
+        .status-confirmed { background: #e0f2fe; color: #075985; }
+        .status-shipping { background: #f3e8ff; color: #6b21a8; }
+        .status-delivered { background: #dcfce7; color: #166534; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; }
+        .order-date { color: #64748b; font-size: 0.875rem; margin-bottom: 1rem; }
+        .order-info p { margin: 0.25rem 0; color: #334155; font-size: 0.875rem; }
+        .order-total { font-size: 1.25rem; font-weight: 700; color: #6366f1; margin: 1rem 0; padding-top: 0.75rem; border-top: 1px solid #e2e8f0; }
+        .btn-view-detail { width: 100%; background: #f1f5f9; border: none; padding: 0.75rem; border-radius: 12px; color: #6366f1; font-weight: 500; cursor: pointer; }
+        .btn-view-detail:hover { background: #6366f1; color: white; }
+        .empty-orders { text-align: center; padding: 4rem; background: white; border-radius: 20px; }
+        .btn-login, .btn-shop { display: inline-block; margin-top: 1rem; padding: 0.75rem 2rem; background: #6366f1; color: white; text-decoration: none; border-radius: 100px; }
+        .footer { background: #0f172a; color: white; padding: 4rem 2rem 2rem; margin-top: 4rem; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; }
+        .toast { position: fixed; bottom: 30px; right: 30px; background: white; padding: 1rem 1.5rem; border-radius: 12px; display: flex; align-items: center; gap: 10px; transform: translateX(400px); transition: transform 0.3s ease; z-index: 1000; }
+        .toast.show { transform: translateX(0); }
+        .toast-success { border-left: 4px solid #6366f1; }
+        .toast-error { border-left: 4px solid #ec489a; }
+        .loading-spinner { width: 40px; height: 40px; border: 3px solid rgba(99,102,241,0.2); border-top-color: #6366f1; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 768px) { header { flex-direction: column; gap: 1rem; } }
+    
+        /* From Uiverse.io by akshat-patel28 */ 
+        .button-container {
+            display: flex;
+            background: linear-gradient(135deg, #ec489a, #6366f1);
+            height: 58px;
+            padding: 0 24px;
+            gap: 25px;
+            align-items: center;
+            border-radius: 29px;
+            box-shadow: 0 4px 15px rgba(236, 72, 154, 0.3);
+        }
+
+        .button {
+            outline: 0 !important;
+            border: 0 !important;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all ease-in-out 0.3s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .icon {
+            font-size: 26px;
+        }
+
+    
+        /* From Uiverse.io by Lakshay-art */ 
+        .grid {
+          height: 800px;
+          width: 800px;
+          background-image: linear-gradient(to right, #0f0f10 1px, transparent 1px),
+            linear-gradient(to bottom, #0f0f10 1px, transparent 1px);
+          background-size: 1rem 1rem;
+          background-position: center center;
+          position: absolute;
+          z-index: -1;
+          filter: blur(1px);
+        }
+        .white,
+        .border,
+        .darkBorderBg,
+        .glow {
+          max-height: 70px;
+          max-width: 314px;
+          height: 100%;
+          width: 100%;
+          position: absolute;
+          overflow: hidden;
+          z-index: -1;
+          border-radius: 12px;
+          filter: blur(3px);
+        }
+        .input {
+          background-color: #010201;
+          border: none;
+          width: 301px;
+          height: 56px;
+          border-radius: 10px;
+          color: white;
+          padding-inline: 59px;
+          font-size: 18px;
+        }
+        #poda {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .input::placeholder {
+          color: #c0b9c0;
+        }
+        .input:focus {
+          outline: none;
+        }
+        #main:focus-within > #input-mask {
+          display: none;
+        }
+        #input-mask {
+          pointer-events: none;
+          width: 100px;
+          height: 20px;
+          position: absolute;
+          background: linear-gradient(90deg, transparent, black);
+          top: 18px;
+          left: 70px;
+        }
+        #pink-mask {
+          pointer-events: none;
+          width: 30px;
+          height: 20px;
+          position: absolute;
+          background: #cf30aa;
+          top: 10px;
+          left: 5px;
+          filter: blur(20px);
+          opacity: 0.8;
+          transition: all 2s;
+        }
+        #main:hover > #pink-mask {
+          opacity: 0;
+        }
+        .white {
+          max-height: 63px;
+          max-width: 307px;
+          border-radius: 10px;
+          filter: blur(2px);
+        }
+        .white::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(83deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.4);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0) 0%,
+            #a099d8,
+            rgba(0, 0, 0, 0) 8%,
+            rgba(0, 0, 0, 0) 50%,
+            #dfa2da,
+            rgba(0, 0, 0, 0) 58%
+          );
+          transition: all 2s;
+        }
+        .border {
+          max-height: 59px;
+          max-width: 303px;
+          border-radius: 11px;
+          filter: blur(0.5px);
+        }
+        .border::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(70deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          filter: brightness(1.3);
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #1c191c,
+            #402fb5 5%,
+            #1c191c 14%,
+            #1c191c 50%,
+            #cf30aa 60%,
+            #1c191c 64%
+          );
+          transition: all 2s;
+        }
+        .darkBorderBg {
+          max-height: 65px;
+          max-width: 312px;
+        }
+        .darkBorderBg::before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(82deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #18116a,
+            rgba(0, 0, 0, 0) 10%,
+            rgba(0, 0, 0, 0) 50%,
+            #6e1b60,
+            rgba(0, 0, 0, 0) 60%
+          );
+          transition: all 2s;
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(262deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(240deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(263deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(250deg);
+        }
+        #poda:hover > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(-98deg);
+        }
+        #poda:hover > .glow::before {
+          transform: translate(-50%, -50%) rotate(-120deg);
+        }
+        #poda:hover > .white::before {
+          transform: translate(-50%, -50%) rotate(-97deg);
+        }
+        #poda:hover > .border::before {
+          transform: translate(-50%, -50%) rotate(-110deg);
+        }
+        #poda:focus-within > .darkBorderBg::before {
+          transform: translate(-50%, -50%) rotate(442deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .glow::before {
+          transform: translate(-50%, -50%) rotate(420deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .white::before {
+          transform: translate(-50%, -50%) rotate(443deg);
+          transition: all 4s;
+        }
+        #poda:focus-within > .border::before {
+          transform: translate(-50%, -50%) rotate(430deg);
+          transition: all 4s;
+        }
+        .glow {
+          overflow: hidden;
+          filter: blur(30px);
+          opacity: 0.4;
+          max-height: 130px;
+          max-width: 354px;
+        }
+        .glow:before {
+          content: "";
+          z-index: -2;
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(60deg);
+          position: absolute;
+          width: 999px;
+          height: 999px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          background-image: conic-gradient(
+            #000,
+            #402fb5 5%,
+            #000 38%,
+            #000 50%,
+            #cf30aa 60%,
+            #000 87%
+          );
+          transition: all 2s;
+        }
+        @keyframes rotate {
+          100% {
+            transform: translate(-50%, -50%) rotate(450deg);
+          }
+        }
+        @keyframes leftright {
+          0% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+          49% {
+            transform: translate(250px, 0px);
+            opacity: 0;
+          }
+          80% {
+            transform: translate(-40px, 0px);
+            opacity: 0;
+          }
+          100% {
+            transform: translate(0px, 0px);
+            opacity: 1;
+          }
+        }
+        #filter-icon {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          max-height: 40px;
+          max-width: 38px;
+          height: 100%;
+          width: 100%;
+          isolation: isolate;
+          overflow: hidden;
+          border-radius: 10px;
+          background: linear-gradient(180deg, #161329, black, #1d1b4b);
+          border: 1px solid transparent;
+        }
+        .filterBorder {
+          height: 42px;
+          width: 40px;
+          position: absolute;
+          overflow: hidden;
+          top: 7px;
+          right: 7px;
+          border-radius: 10px;
+        }
+        .filterBorder::before {
+          content: "";
+          text-align: center;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(90deg);
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background-repeat: no-repeat;
+          background-position: 0 0;
+          filter: brightness(1.35);
+          background-image: conic-gradient(
+            rgba(0, 0, 0, 0),
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 50%,
+            rgba(0, 0, 0, 0) 50%,
+            #3d3a4f,
+            rgba(0, 0, 0, 0) 100%
+          );
+          animation: rotate 4s linear infinite;
+        }
+        #main {
+          position: relative;
+        }
+        #search-icon {
+          position: absolute;
+          left: 20px;
+          top: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">✨ ToolShop</a>
+        <!-- From Uiverse.io by Lakshay-art --> 
+    <div class="grid" style="display:none;"></div> <!-- Hide grid to avoid breaking page layout -->
+    <div id="poda">
+      <div class="glow"></div>
+      <div class="darkBorderBg"></div>
+      <div class="darkBorderBg"></div>
+      <div class="darkBorderBg"></div>
+
+      <div class="white"></div>
+
+      <div class="border"></div>
+
+      <div id="main">
+        <input placeholder="Tìm kiếm sản phẩm..." type="text" name="text" class="input" id="searchInput" onkeypress="if(event.key === 'Enter') searchProduct()" />
+        <div id="input-mask"></div>
+        <div id="pink-mask"></div>
+        <div class="filterBorder"></div>
+        <div id="filter-icon">
+          <svg
+            preserveAspectRatio="none"
+            height="27"
+            width="27"
+            viewBox="4.8 4.56 14.832 15.408"
+            fill="none"
+          >
+            <path
+              d="M8.16 6.65002H15.83C16.47 6.65002 16.99 7.17002 16.99 7.81002V9.09002C16.99 9.56002 16.7 10.14 16.41 10.43L13.91 12.64C13.56 12.93 13.33 13.51 13.33 13.98V16.48C13.33 16.83 13.1 17.29 12.81 17.47L12 17.98C11.24 18.45 10.2 17.92 10.2 16.99V13.91C10.2 13.5 9.97 12.98 9.73 12.69L7.52 10.36C7.23 10.08 7 9.55002 7 9.20002V7.87002C7 7.17002 7.52 6.65002 8.16 6.65002Z"
+              stroke="#d6d6e6"
+              stroke-width="1"
+              stroke-miterlimit="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </div>
+        <div id="search-icon" onclick="searchProduct()" style="cursor: pointer;">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            height="24"
+            fill="none"
+            class="feather feather-search"
+          >
+            <circle stroke="url(#search)" r="8" cy="11" cx="11"></circle>
+            <line
+              stroke="url(#searchl)"
+              y2="16.65"
+              y1="22"
+              x2="16.65"
+              x1="22"
+            ></line>
+            <defs>
+              <linearGradient gradientTransform="rotate(50)" id="search">
+                <stop stop-color="#f8e7f8" offset="0%"></stop>
+                <stop stop-color="#b6a9b7" offset="50%"></stop>
+              </linearGradient>
+              <linearGradient id="searchl">
+                <stop stop-color="#b6a9b7" offset="0%"></stop>
+                <stop stop-color="#837484" offset="50%"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="button-container">
+        <!-- Trang chủ -->
+        <button class="button" onclick="window.location.href='index.html'" title="Trang chủ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 1024 1024" fill="currentColor" class="icon"><path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2zM568 868H456V664h112v204zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3h-96.1z"></path></svg>
+        </button>
+        <!-- Sản phẩm -->
+        <button class="button" onclick="window.location.href='products.html'" title="Sản phẩm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        </button>
+        <!-- Đơn hàng -->
+        <button class="button" onclick="window.location.href='orders.html'" title="Đơn hàng">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        </button>
+        <!-- Giỏ hàng -->
+        <button class="button" onclick="window.location.href='cart.html'" title="Giỏ hàng" style="position:relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" class="icon"><circle r="1" cy="21" cx="9"></circle><circle r="1" cy="21" cx="20"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="cart-count" class="cart-badge" style="position:absolute; top:-2px; right:-2px; margin:0; font-size:10px; padding:2px 5px; background:white; color:#ec489a;">0</span>
+        </button>
+        <!-- Tài khoản -->
+        <!-- Vòng quay -->
+        <button class="button" onclick="window.location.href='lucky_spin.html'" title="Vòng quay may mắn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path><path d="M2 12h20"></path><path d="M4.93 4.93l14.14 14.14"></path><path d="M19.07 4.93L4.93 19.07"></path></svg>
+        </button>
+        <div class="user-menu" id="userMenu">
+            <button class="button" title="Tài khoản">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5ZM8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"></path></svg>
+            </button>
+            <div class="dropdown" id="dropdown" style="top: 130%; right: 0;">
+                <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #ec489a; font-weight: 700; cursor:pointer;" id="userName" onclick="if(this.innerText.includes('Đăng nhập')) window.location.href='login.html'">🔑 Đăng nhập</div>
+                <a href="profile.html">👤 Thông tin cá nhân</a>
+                <a href="orders.html">📋 Đơn hàng của tôi</a>
+                <a href="lucky_spin.html">🎡 Vòng quay may mắn</a>
+                <a href="seller_dashboard.html" id="sellerLink" style="display:none;color:#10b981;font-weight:600;">🏪 Kênh Người Bán</a>
+                <a href="admin.html" id="adminLink" style="display:none;color:#6366f1;font-weight:600;">⚡ Quản trị Admin</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1 class="page-title">📋 Lịch sử đơn hàng</h1>
+    <div id="orders-content">
+        <div style="text-align:center; padding:2rem;">
+            <div class="loading-spinner"></div>
+            <p>Đang tải đơn hàng...</p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box"><h3>✨ ToolShop</h3><p>Dụng cụ học tập chất lượng</p></div>
+        <div class="footer-box"><h3>Hỗ trợ</h3><p>Hotline: 0399881064</p></div>
+        <div class="footer-box"><h3>Địa chỉ</h3><p>123 Nguyễn Huệ, TP.HCM</p></div>
+    </div>
+    <p class="copyright">© 2026 ToolShop. All rights reserved.</p>
+</footer>
+
+<script>
+
+    const ORDER_DETAIL_PAGE = 'order-detail.html';
+    const token = localStorage.getItem('token');
+    const user = localStorage.getItem('user');
+    const container = document.getElementById('orders-content');
+
+    function getValidToken() { return localStorage.getItem('token'); }
+
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+        toast.innerHTML = `<span>${isError ? '❌' : '✅'}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2800);
+    }
+
+    function getSessionId() {
+        let s = localStorage.getItem('session_id');
+        if (!s) { s = 'session_' + Date.now(); localStorage.setItem('session_id', s); }
+        return s;
+    }
+
+    async function loadOrders() {
+        try {
+            const response = await fetch(`${API_BASE_URL}/my-orders/`, {
+                headers: { 
+                    'Authorization': `Token ${token}`,
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true'
+                }
+            });
+
+            if (response.status === 401) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        <div style="font-size:4rem;">🔒</div>
+                        <h3 style="margin:1rem 0;">Phiên đăng nhập đã hết hạn</h3>
+                        <p>Vui lòng đăng nhập lại để tiếp tục</p>
+                        <a href="login.html?redirect=orders.html" class="btn-login">Đăng nhập lại</a>
+                    </div>`;
+                return;
+            }
+
+            if (!response.ok) throw new Error(`Lỗi HTTP: ${response.status}`);
+
+            const orders = await response.json();
+
+            if (!orders || orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        <div style="font-size:4rem;">📦</div>
+                        <h3 style="margin:1rem 0;">Chưa có đơn hàng nào</h3>
+                        <p>${user ? `Chào ${user}, hãy mua sắm ngay!` : 'Hãy mua sắm để có đơn hàng đầu tiên'}</p>
+                        <a href="products.html" class="btn-shop">Mua sắm ngay</a>
+                    </div>`;
+                return;
+            }
+
+            let html = '<div class="orders-grid">';
+            for (let order of orders) {
+                const orderDate = order.created_at ? new Date(order.created_at).toLocaleDateString('vi-VN') : 'Chưa có ngày';
+                const isPaid = order.is_paid;
+                html += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#${order.id}</span>
+                            <span class="order-status status-${order.status || 'pending'}">${order.status_display || (isPaid ? 'Đã thanh toán' : 'Chờ xử lý')}</span>
+                        </div>
+                        <div class="order-date">📅 ${orderDate}</div>
+                        <div class="order-info">
+                            <p>👤 ${order.customer_name || user || 'Khách hàng'}</p>
+                            <p>📧 ${order.email || 'Chưa có email'}</p>
+                            <p>📍 ${order.address || 'Chưa có địa chỉ'}</p>
+                        </div>
+                        <div class="order-total">💰 Tổng: ${Math.round(order.total_price || 0).toLocaleString('vi-VN')} ₫</div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                            <button class="btn-view-detail" style="flex:1;" onclick="viewOrderDetail(${order.id})">Xem chi tiết</button>
+                            ${order.status === 'pending' ? `<button class="btn-view-detail" style="flex:1; background:#fee2e2; color:#991b1b;" onclick="actionOrder(${order.id}, 'cancel')">Hủy đơn</button>` : ''}
+                            ${order.status === 'shipping' ? `<button class="btn-view-detail" style="flex:1; background:#dcfce7; color:#166534;" onclick="actionOrder(${order.id}, 'receive')">Đã nhận hàng</button>` : ''}
+                            ${order.status === 'delivered' ? `<button class="btn-view-detail" style="flex:1; background:#fef3c7; color:#92400e;" onclick="actionOrder(${order.id}, 'return')">Trả hàng</button>` : ''}
+                            ${(order.status === 'cancelled' || order.status === 'delivered' || order.total_price === 0) ? `<button class="btn-view-detail" style="flex:1; background:#f3f4f6; color:#4b5563;" onclick="actionOrder(${order.id}, 'delete')">Xóa lịch sử</button>` : ''}
+                        </div>
+                    </div>`;
+            }
+            html += '</div>';
+            container.innerHTML = html;
+
+        } catch (error) {
+            container.innerHTML = `
+                <div class="empty-orders">
+                    <div style="font-size:4rem;">⚠️</div>
+                    <h3 style="margin:1rem 0;">Không thể tải đơn hàng</h3>
+                    <p>${error.message}</p>
+                    <button onclick="loadOrders()" style="margin-top:1rem; padding:0.75rem 2rem; background:#6366f1; color:white; border:none; border-radius:100px; cursor:pointer;">Thử lại</button>
+                </div>`;
+        }
+    }
+
+    function viewOrderDetail(orderId) {
+        window.location.href = `${ORDER_DETAIL_PAGE}?id=${orderId}`;
+    }
+
+    async function actionOrder(orderId, actionType) {
+        let confirmMsg = '';
+        if (actionType === 'cancel') confirmMsg = 'Bạn có chắc chắn muốn hủy đơn hàng này không?';
+        else if (actionType === 'receive') confirmMsg = 'Xác nhận bạn đã nhận được hàng?';
+        else if (actionType === 'return') confirmMsg = 'Bạn muốn gửi yêu cầu trả hàng cho đơn này?';
+        else if (actionType === 'delete') confirmMsg = 'Xóa đơn hàng này khỏi lịch sử của bạn?';
+
+        if (!confirm(confirmMsg)) return;
+
+        const token = getValidToken();
+        try {
+            const method = actionType === 'delete' ? 'DELETE' : 'POST';
+            const res = await fetch(`${API_BASE_URL}/orders/${orderId}/${actionType}/`, {
+                method: method,
+                headers: { 
+                    'Authorization': `Token ${token}`,
+                    'ngrok-skip-browser-warning': 'true'
+                }
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast(data.message || 'Thành công');
+                setTimeout(() => loadOrders(), 1000);
+            } else {
+                showToast(data.error || 'Có lỗi xảy ra', true);
+            }
+        } catch (e) {
+            showToast('Không kết nối được server', true);
+        }
+    }
+
+    function searchProduct() {
+        const keyword = document.getElementById('searchInput').value.trim();
+        if (keyword) window.location.href = `products.html?search=${encodeURIComponent(keyword)}`;
+    }
+
+    function updateUserMenu() {
+        const user = localStorage.getItem('user');
+        const token = getValidToken();
+        const userNameSpan = document.getElementById('userName');
+        const dropdown = document.getElementById('dropdown');
+        const userMenu = document.getElementById('userMenu');
+
+        if (user && token) {
+            userNameSpan.innerHTML = `👤 ${user} ▼`;
+        } else {
+            userNameSpan.innerHTML = '🔑 Đăng nhập';
+        }
+        
+        // Luôn cho phép mở dropdown
+        userMenu.onclick = (e) => { e.stopPropagation(); dropdown.classList.toggle('show'); };
+    }
+
+    function logout() {
+        localStorage.clear();
+        showToast('Đã đăng xuất');
+        setTimeout(() => window.location.reload(), 1000);
+    }
+
+    window.onclick = (e) => {
+        if (!e.target.closest('.user-menu')) {
+            const d = document.getElementById('dropdown');
+            if (d) d.classList.remove('show');
+        }
+    };
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').innerText = count;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadOrders();
+        updateCartCount();
+        updateUserMenu();
+    });
+</script>
+</body>
+</html>

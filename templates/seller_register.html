@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký Người Bán - ToolShop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="config.js"></script>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+        }
+        .container {
+            background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 500px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); text-align: center;
+        }
+        h1 { color: #111827; margin-bottom: 10px; font-size: 24px; }
+        p { color: #6b7280; margin-bottom: 30px; font-size: 15px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: #374151; font-size: 14px; }
+        input, textarea {
+            width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px;
+            transition: 0.3s; box-sizing: border-box;
+        }
+        input:focus, textarea:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+        .btn {
+            background: #4f46e5; color: white; border: none; padding: 14px; width: 100%;
+            border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { background: #4338ca; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Trở thành Nhà Bán Hàng</h1>
+        <p>Tham gia bán hàng cùng ToolShop ngay hôm nay!</p>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Tên Shop của bạn *</label>
+                <input type="text" id="storeName" placeholder="Ví dụ: Văn Phòng Phẩm ABC" required>
+            </div>
+            <div class="form-group">
+                <label>Số điện thoại liên hệ *</label>
+                <input type="tel" id="phone" placeholder="09xxxx" required>
+            </div>
+            <div class="form-group">
+                <label>Địa chỉ kho hàng</label>
+                <input type="text" id="address" placeholder="Nơi bưu tá đến lấy hàng">
+            </div>
+            <div class="form-group">
+                <label>Mô tả Shop</label>
+                <textarea id="desc" rows="3" placeholder="Giới thiệu về shop của bạn"></textarea>
+            </div>
+            <button type="submit" class="btn">Đăng ký ngay</button>
+        </form>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        if(!token) {
+            alert("Bạn cần đăng nhập để đăng ký bán hàng!");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById('registerForm').onsubmit = async (e) => {
+            e.preventDefault();
+
+            const btn = e.target.querySelector('button[type=submit]');
+            btn.disabled = true;
+            btn.textContent = 'Đang xử lý...';
+
+            const data = {
+                store_name: document.getElementById('storeName').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                description: document.getElementById('desc').value,
+            };
+
+            try {
+                let res = await fetch(`${API_BASE_URL}/seller/register/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Token ${token}`,
+                        'ngrok-skip-browser-warning': 'true'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                let result = await res.json();
+                if(res.ok) {
+                    // Hiển thị thông báo thành công
+                    document.querySelector('.container').innerHTML = `
+                        <div style="text-align:center; padding: 20px;">
+                            <div style="font-size:4rem; margin-bottom:16px;">🎉</div>
+                            <h2 style="color:#4f46e5; margin-bottom:12px;">Đăng ký thành công!</h2>
+                            <p style="color:#6b7280; margin-bottom:24px;">Shop <strong>${data.store_name}</strong> đã được tạo.<br>Vui lòng đăng nhập để vào trang quản lý.</p>
+                            <button onclick="window.location.href='seller_login.html'" 
+                                style="background:#4f46e5;color:white;border:none;padding:14px 32px;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;">
+                                Đăng nhập ngay →
+                            </button>
+                        </div>`;
+                } else {
+                    if (result.error === "Bạn đã là người bán!") {
+                        alert("Bạn đã đăng ký shop rồi! Đang chuyển hướng đến Kênh Người Bán...");
+                        window.location.href = "seller_dashboard.html";
+                    } else if (result.error === "Tên shop đã tồn tại") {
+                        alert("Tên shop này đã có người đăng ký. Vui lòng chọn tên khác!");
+                        document.getElementById('storeName').focus();
+                        btn.disabled = false;
+                        btn.textContent = 'Đăng ký ngay';
+                    } else {
+                        alert(result.error || 'Có lỗi xảy ra');
+                        btn.disabled = false;
+                        btn.textContent = 'Đăng ký ngay';
+                    }
+                }
+            } catch(e) {
+                console.error(e);
+                alert('Lỗi kết nối');
+                btn.disabled = false;
+                btn.textContent = 'Đăng ký ngay';
+            }
+        };
+    </script>
+</body>
+</html>

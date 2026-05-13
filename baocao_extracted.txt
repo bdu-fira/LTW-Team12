@@ -1,0 +1,509 @@
+TRƯỜNG ĐẠI HỌC BÌNH DƯƠNG
+KHOA CÔNG NGHỆ THÔNG TIN, ROBOT VÀ TRÍ TUỆ NHÂN TẠO
+BÁO CÁO DỰ ÁN MÔN HỌCDỰ ÁN LẬP TRÌNH WEB – WORK-INTEGRATED LEARNING
+Tên dự án: Web bán hàng tự động
+Nhóm sinh viên thực hiện:
+- SV1: Nguyễn Thanh Kha  MSSV 24050013 Vai trò (FE/BE/DB/Scrum Master): FE
+- SV2:Nguyễn Quang Hiếu MSSV 24050034 Vai trò (FE/BE/DB/Scrum Master): BE
+- SV3:Nguyễn Hoàng Phúc MSSV 24050019 Vai trò (FE/BE/DB/Scrum Master): DB
+Giảng viên phụ trách (Product Owner/Mentor):
+Học kỳ: 2   Năm học: 2025 – 2026
+TP.HCM, ngày 4 tháng 5 năm 2026
+MỤC LỤC
+Contents
+MỤC LỤC2
+CHƯƠNG 1. GIỚI THIỆU CHUNG VỀ DỰ ÁN5
+1.1. Bối cảnh và bài toán thực tế5
+1.2. Mục tiêu của dự án5
+1.3. Phạm vi và giới hạn dự án6
+1.4. Tổ chức nhóm và vai trò6
+CHƯƠNG 2. MÔ HÌNH WIL VÀ QUY TRÌNH SCRUM ÁP DỤNG TRONG DỰ ÁN8
+2.1. Mô hình Work-Integrated Learning (WIL)8
+2.2. Cấu trúc nhóm Scrum8
+2.3. Quy trình Scrum, Sprint và các buổi họp9
+2.4. Công cụ hỗ trợ (Jira, GitHub, ...)9
+CHƯƠNG 3. PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG11
+3.1. Yêu cầu chức năng (User Stories)11
+3.2. Yêu cầu phi chức năng11
+3.3. Luồng nghiệp vụ và sơ đồ use case12
+Luồng nghiệp vụ chính12
+3.4. Thiết kế kiến trúc hệ thống13
+3.5. Thiết kế cơ sở dữ liệu13
+3.6. Thiết kế giao diện người dùng14
+CHƯƠNG 4. CÀI ĐẶT VÀ TRIỂN KHAI KỸ THUẬT16
+4.1. Môi trường phát triển và công nghệ sử dụng16
+4.2. Cài đặt Frontend16
+4.3. Cài đặt Backend và API17
+4.4. Cài đặt và tối ưu cơ sở dữ liệu18
+4.5. Kiểm thử và đảm bảo chất lượng19
+4.6. Triển khai (Deploy)19
+CHƯƠNG 5. QUẢN LÝ DỰ ÁN VÀ KỶ LUẬT LÀM VIỆC21
+5.1. Quản lý công việc với Jira (hoặc công cụ tương đương)21
+5.2. Quản lý mã nguồn với Git/GitHub21
+5.3. Biên bản họp và theo dõi tiến độ22
+5.4. Vai trò Scrum Master và xử lý xung đột23
+CHƯƠNG 6. ĐÁNH GIÁ KẾT QUẢ VÀ BÀI HỌC KINH NGHIỆM24
+6.1. Đánh giá mức độ hoàn thành mục tiêu24
+6.2. Những khó khăn và cách khắc phục24
+6.3. Bài học kinh nghiệm về kỹ thuật24
+6.4. Bài học kinh nghiệm về kỹ năng mềm24
+KẾT LUẬN25
+PHỤ LỤC26
+LỜI MỞ ĐẦU
+Trong bối cảnh công nghệ thông tin phát triển mạnh mẽ, thương mại điện tử đã trở thành một xu hướng tất yếu trong đời sống hiện đại. Việc mua sắm trực tuyến không chỉ giúp tiết kiệm thời gian mà còn mang lại sự tiện lợi cho người dùng. Đặc biệt, đối với học sinh, sinh viên – những đối tượng có nhu cầu lớn về dụng cụ học tập – việc tiếp cận một hệ thống mua sắm trực tuyến đơn giản, dễ sử dụng là rất cần thiết.
+Dự án “Website bán dụng cụ học tập” được thực hiện nhằm mục tiêu xây dựng một hệ thống web hỗ trợ người dùng tìm kiếm, lựa chọn và đặt mua các sản phẩm học tập một cách nhanh chóng và hiệu quả. Đồng thời, dự án cũng giúp nhóm sinh viên áp dụng các kiến thức đã học vào thực tế, đặc biệt là trong lĩnh vực phát triển web.
+Thông qua mô hình Work-Integrated Learning (WIL), dự án không chỉ tập trung vào kỹ năng lập trình mà còn rèn luyện khả năng làm việc nhóm, quản lý dự án và giải quyết vấn đề – những yếu tố quan trọng trong môi trường làm việc thực tế.
+CHƯƠNG 1. GIỚI THIỆU CHUNG VỀ DỰ ÁN
+1.1. Bối cảnh và bài toán thực tế
+Trong những năm gần đây, lĩnh vực thương mại điện tử (E-commerce) đã có sự phát triển mạnh mẽ nhờ vào sự phổ biến của Internet và các thiết bị di động. Người dùng ngày càng có xu hướng mua sắm trực tuyến thay vì đến trực tiếp cửa hàng truyền thống, do sự tiện lợi, tiết kiệm thời gian và khả năng so sánh giá cả.
+Tuy nhiên, trong lĩnh vực bán dụng cụ học tập, nhiều cửa hàng nhỏ lẻ vẫn chưa có hệ thống bán hàng trực tuyến hoặc chỉ hoạt động ở mức cơ bản. Điều này gây ra một số hạn chế như:
+Khó tiếp cận khách hàng mới 
+Không quản lý hiệu quả sản phẩm và đơn hàng 
+Phụ thuộc nhiều vào phương thức bán hàng trực tiếp 
+Bên cạnh đó, đối tượng học sinh, sinh viên – nhóm khách hàng chính – có nhu cầu cao về các sản phẩm như bút, vở, balo, dụng cụ học tập nhưng lại ưu tiên các nền tảng mua sắm nhanh, tiện lợi.
+Xuất phát từ thực tế đó, bài toán được đặt ra là xây dựng một hệ thống website bán dụng cụ học tập, cho phép người dùng:
+Dễ dàng tìm kiếm và xem thông tin sản phẩm 
+Thực hiện mua hàng trực tuyến 
+Quản lý đơn hàng 
+Hệ thống cũng cần hỗ trợ quản trị viên trong việc:
+Thêm, sửa, xóa sản phẩm 
+Theo dõi và quản lý đơn hàng
+1.2. Mục tiêu của dự án
+Dự án hướng đến việc xây dựng một hệ thống web bán hàng với các chức năng chính sau:
+Hệ thống đăng ký và đăng nhập người dùng 
+Hiển thị danh sách sản phẩm theo danh mục 
+Tìm kiếm và lọc sản phẩm 
+Xem chi tiết sản phẩm 
+Thêm sản phẩm vào giỏ hàng 
+Thực hiện đặt hàng 
+Quản lý đơn hàng 
+Trang quản trị dành cho admin 
+Mục tiêu phi chức năng:
+Bên cạnh các chức năng chính, hệ thống cũng cần đáp ứng các yêu cầu phi chức năng:
+Tính dễ sử dụng: giao diện thân thiện, dễ thao tác 
+Hiệu năng: hệ thống phản hồi nhanh với các thao tác cơ bản 
+Bảo mật: đảm bảo an toàn thông tin đăng nhập của người dùng 
+Khả năng mở rộng: dễ dàng nâng cấp và thêm tính năng trong tương lai
+1.3. Phạm vi và giới hạn dự án
+Phạm vi dự án:
+Trong khuôn khổ môn học, nhóm tập trung xây dựng các chức năng cơ bản của một hệ thống bán hàng trực tuyến, bao gồm:
+Giao diện người dùng (Frontend) 
+Xử lý nghiệp vụ (Backend) 
+Lưu trữ dữ liệu (Database) 
+Hệ thống cho phép người dùng thực hiện đầy đủ quy trình mua hàng từ xem sản phẩm đến đặt hàng.
+Giới hạn dự án:
+Do giới hạn về thời gian và nguồn lực, dự án chưa triển khai các chức năng nâng cao như:
+Thanh toán trực tuyến (VNPay, Momo, …) 
+Hệ thống gợi ý sản phẩm thông minh 
+Tối ưu hiệu năng cho lượng lớn người dùng 
+Bảo mật nâng cao (JWT, OAuth, …) 
+Các chức năng này sẽ được xem xét phát triển trong tương lai.
+1.4. Tổ chức nhóm và vai trò
+Nhóm dự án gồm 3 thành viên, mỗi thành viên đảm nhận một vai trò cụ thể nhằm đảm bảo tiến độ và chất lượng công việc:
+[[HIGHLIGHTED: Frontend]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Developer]][[HIGHLIGHTED: :]][[HIGHLIGHTED: Chịu trách nhiệm thiết kế giao diện người dùng, đảm bảo tính thẩm mỹ và trải nghiệm người dùng. ]]
+[[HIGHLIGHTED: Backend]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Developer]][[HIGHLIGHTED: :]][[HIGHLIGHTED: Xây dựng hệ thống xử lý ]][[HIGHLIGHTED: logic]][[HIGHLIGHTED: , phát triển API và kết nối với cơ sở dữ liệu. ]]
+[[HIGHLIGHTED: Database]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Developer]][[HIGHLIGHTED:  / ]][[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Master]][[HIGHLIGHTED: :]][[HIGHLIGHTED: Thiết kế cơ sở dữ liệu, quản lý dữ liệu và theo dõi tiến độ dự án. Đồng thời đóng vai trò ]][[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Master]][[HIGHLIGHTED:  để điều phối công việc nhóm.]]
+Nguyên tắt làm việc nhóm: 
+Phân chia công việc rõ ràng 
+Tôn trọng ý kiến của các thành viên 
+Hoàn thành công việc đúng thời hạn 
+Hỗ trợ nhau khi gặp khó khăn 
+Cách phối hợp:
+Nhóm sử dụng các công cụ như GitHub để quản lý mã nguồn và Zalo/Discord để trao đổi. Các buổi họp nhóm được tổ chức định kỳ nhằm cập nhật tiến độ và giải quyết vấn đề phát sinh.
+CHƯƠNG 2. MÔ HÌNH WIL VÀ QUY TRÌNH SCRUM ÁP DỤNG TRONG DỰ ÁN
+2.1. Mô hình Work-Integrated Learning (WIL)
+Work-Integrated Learning (WIL) là mô hình học tập kết hợp giữa lý thuyết và thực hành thực tế. Thay vì chỉ học kiến thức trên lớp, sinh viên được tham gia trực tiếp vào các dự án mô phỏng môi trường làm việc trong doanh nghiệp.
+Mô hình WIL có sự tham gia của ba bên chính:
+Nhà trường: cung cấp kiến thức nền tảng và định hướng học tập 
+Sinh viên: trực tiếp thực hiện dự án, áp dụng kiến thức vào thực tế 
+Doanh nghiệp/Product Owner: đưa ra yêu cầu và đánh giá sản phẩm 
+Trong môn học Dự án Lập trình Web, WIL được thể hiện thông qua việc nhóm sinh viên đóng vai trò như một team phát triển phần mềm thực thụ. Nhóm phải tự phân tích yêu cầu, thiết kế hệ thống, lập trình và kiểm thử sản phẩm.
+Việc áp dụng WIL giúp sinh viên:
+Hiểu rõ quy trình phát triển phần mềm 
+Nâng cao kỹ năng lập trình thực tế 
+Phát triển kỹ năng làm việc nhóm và giải quyết vấn đề
+2.2. Cấu trúc nhóm Scrum
+Để quản lý dự án hiệu quả, nhóm đã áp dụng mô hình Scrum – một phương pháp phát triển phần mềm linh hoạt (Agile).
+Trong Scrum, nhóm được chia thành các vai trò chính:
+[[HIGHLIGHTED: Product]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Owner]][[HIGHLIGHTED:  (PO):]][[HIGHLIGHTED: Là người đưa ra yêu cầu và định hướng sản phẩm. Trong dự án này, giảng viên đóng vai trò ]][[HIGHLIGHTED: Product]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Owner]][[HIGHLIGHTED: , chịu trách nhiệm đề ra yêu cầu và đánh giá kết quả. ]]
+[[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Master]][[HIGHLIGHTED: :]][[HIGHLIGHTED: Là người điều phối công việc, đảm bảo nhóm tuân thủ quy trình ]][[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  và hỗ trợ giải quyết các vấn đề phát sinh. Một thành viên trong nhóm đảm nhận vai trò này. ]]
+[[HIGHLIGHTED: Development]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Team]][[HIGHLIGHTED: :]][[HIGHLIGHTED: Bao gồm các thành viên trực tiếp phát triển sản phẩm, chịu trách nhiệm thiết kế, lập trình và kiểm thử hệ thống. ]]
+Trong dự án:
+1 thành viên đảm nhận vai trò Scrum Master 
+2–3 thành viên còn lại thuộc Development Team (Frontend, Backend, Database) 
+Việc phân chia vai trò rõ ràng giúp nhóm làm việc hiệu quả và tránh chồng chéo công việc.
+2.3. Quy trình Scrum, Sprint và các buổi họp
+Nhóm áp dụng quy trình Scrum bằng cách chia dự án thành nhiều Sprint nhỏ, mỗi Sprint kéo dài từ 1–2 tuần.
+Các sprint trong dự án:
+[[HIGHLIGHTED: Sprint]][[HIGHLIGHTED:  1:]][[HIGHLIGHTED:  Phân tích yêu cầu và thiết kế giao diện ]]
+[[HIGHLIGHTED: Sprint 2:]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Phát]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: triển]][[HIGHLIGHTED:  backend ]][[HIGHLIGHTED: và]][[HIGHLIGHTED:  database ]]
+[[HIGHLIGHTED: Sprint 3:]][[HIGHLIGHTED:  Hoàn ]][[HIGHLIGHTED: thiện]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chức]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: năng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: và]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kiểm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thử]][[HIGHLIGHTED:  ]]
+Các buổi họp scrum:
+Sprint Planning:Nhóm xác định các công việc cần thực hiện trong Sprint, phân chia nhiệm vụ cho từng thành viên. 
+Daily/Weekly Meeting:Các thành viên cập nhật tiến độ, báo cáo công việc đã làm, công việc đang làm và khó khăn gặp phải. 
+Sprint Review:Sau mỗi Sprint, nhóm trình bày kết quả đạt được và nhận phản hồi từ giảng viên. 
+Sprint Retrospective:Nhóm đánh giá lại quá trình làm việc, rút kinh nghiệm để cải thiện cho Sprint tiếp theo. 
+Việc áp dụng Scrum giúp nhóm làm việc có kế hoạch, linh hoạt và dễ dàng điều chỉnh khi có thay đổi.
+2.4. Công cụ hỗ trợ (Jira, GitHub, ...)
+Để hỗ trợ quá trình phát triển và quản lý dự án, nhóm sử dụng một số công cụ như sau:
+Công cụ quản lý công việc:
+Jira / Trello: dùng để tạo backlog, chia task, theo dõi tiến độ 
+Các task được cập nhật trạng thái: [[HIGHLIGHTED: To do → In progress → Done]] 
+GitHub: dùng để lưu trữ và quản lý code 
+Công cụ quản lý mã nguồn:
+Hỗ trợ làm việc nhóm thông qua branch, commit và pull request 
+Công cụ trao đổi:
+Zalo / Discord: trao đổi thông tin giữa các thành viên 
+Họp nhóm online/offline định kỳ
+Cách sử dụng trong thực tế:
+Mỗi thành viên nhận task trên Jira/Trello 
+Code được commit lên GitHub 
+Nhóm trao đổi và giải quyết vấn đề qua Zalo/Discord 
+Việc sử dụng các công cụ này giúp nhóm làm việc hiệu quả, quản lý tốt tiến độ và đảm bảo chất lượng sản phẩm.
+CHƯƠNG 3. PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG
+3.1. Yêu cầu chức năng (User Stories)
+Dựa trên bài toán hệ thống website bán dụng cụ học tập, nhóm xác định các chức năng chính thông qua User Stories, được chia theo từng module như sau:
+[[HIGHLIGHTED: Module ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED:  (User)]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ký]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tài]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khoản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: có]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thể]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dụng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hệ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thống]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhập]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: truy]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cập]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vào]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tài]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khoản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cá]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhân]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xem]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: danh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sách]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lựa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chọn]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tìm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kiếm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: theo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tên]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hoặc]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: danh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mục]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tiết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kiệm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thời]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: gian]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xem]][[HIGHLIGHTED:  chi ]][[HIGHLIGHTED: tiết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hiểu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: rõ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thông]][[HIGHLIGHTED:  tin ]][[HIGHLIGHTED: trước]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mua]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Module ]][[HIGHLIGHTED: giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  (Cart)]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thêm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vào]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mua]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhiều]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cùng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lúc]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cập]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhật]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: số]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lượng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trong]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khỏi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: không]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cần]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nữa]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Module ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  (Order)]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đặt]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mua]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xem]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lại]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đã]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đặt]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Module ]][[HIGHLIGHTED: quản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trị]][[HIGHLIGHTED:  (Admin)]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  admin, ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thêm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mới]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: để]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cập]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhật]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hệ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thống]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  admin, ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chỉnh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sửa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thông]][[HIGHLIGHTED:  tin ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  admin, ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Là ]][[HIGHLIGHTED: một]][[HIGHLIGHTED:  admin, ]][[HIGHLIGHTED: tôi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: muốn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: quản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: của]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khách]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Module]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Gamification]][[HIGHLIGHTED:  & ]][[HIGHLIGHTED: Loyalty]][[HIGHLIGHTED: :]]
+[[HIGHLIGHTED: Là một người dùng, tôi muốn được tích điểm khi mua hàng để đổi lấy quà tặng hoặc mã giảm giá.]]
+[[HIGHLIGHTED: Là một người dùng, tôi muốn tham gia vòng quay may mắn để nhận thêm ưu đãi.]]
+[[HIGHLIGHTED: Là một người dùng, tôi muốn hệ thống tự động phân hạng thành viên dựa trên mức chi tiêu để nhận mức chiết khấu ưu đãi tương ứng.]]
+[[HIGHLIGHTED: Việc phân chia ]][[HIGHLIGHTED: User]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Stories]][[HIGHLIGHTED:  theo ]][[HIGHLIGHTED: module]][[HIGHLIGHTED:  giúp hệ thống dễ phát triển và quản lý.]]
+3.2. Yêu cầu phi chức năng
+Ngoài các chức năng chính, hệ thống cần đáp ứng các yêu cầu phi chức năng để đảm bảo [[HIGHLIGHTED: chất lượng:]]
+[[HIGHLIGHTED: Hiệu ]][[HIGHLIGHTED: năng]]
+[[HIGHLIGHTED: Hệ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thống]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phải]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hồi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhanh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: với]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: các]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thao]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tác]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cơ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: như]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhập]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tìm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kiếm]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: thêm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Thời]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: gian]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tải]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trang]][[HIGHLIGHTED:  ở ]][[HIGHLIGHTED: mức]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chấp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhận]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: được]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Bảo ]][[HIGHLIGHTED: mật]]
+[[HIGHLIGHTED: Thông tin ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phải]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: được]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bảo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vệ]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Mật]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khẩu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: được]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mã]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trước]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lưu]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Phân]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: quyền]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cơ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giữa]][[HIGHLIGHTED:  user ]][[HIGHLIGHTED: và]][[HIGHLIGHTED:  admin ]]
+[[HIGHLIGHTED: Tính]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thân]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thiện]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]]
+[[HIGHLIGHTED: Giao ]][[HIGHLIGHTED: diện]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giản]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: dễ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dụng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Các ]][[HIGHLIGHTED: chức]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: năng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: rõ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ràng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: dễ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tìm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Khả]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: năng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mở]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: rộng]]
+[[HIGHLIGHTED: Hệ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thống]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: có]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thể]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dễ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thêm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tính]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: năng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mới]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trong]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tương]][[HIGHLIGHTED:  lai ]]
+[[HIGHLIGHTED: Thiết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kế]][[HIGHLIGHTED:  code ]][[HIGHLIGHTED: rõ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ràng]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: dễ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bảo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trì]]
+3.3. [[HIGHLIGHTED: Luồng nghiệp vụ và sơ đồ ]][[HIGHLIGHTED: use]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: case]]
+Luồng nghiệp vụ chính
+Quy trình mua hàng của hệ thống được thực hiện theo các bước sau:
+Người dùng truy cập hệ thống 
+Đăng ký hoặc đăng nhập 
+Xem danh sách sản phẩm 
+Thêm sản phẩm vào giỏ hàng 
+Kiểm tra giỏ hàng 
+Thực hiện đặt hàng 
+Hệ thống lưu đơn hàng 
+Luồng quản trị
+Admin đăng nhập 
+Thêm / sửa / xóa sản phẩm 
+Xem danh sách đơn hàng 
+Xử lý đơn hàng 
+Use Case chính
+Đăng nhập 
+Xem sản phẩm 
+Thêm giỏ hàng 
+Đặt hàng 
+Quản lý sản phẩm 
+3.4. [[HIGHLIGHTED: Thiết kế kiến trúc hệ thống]]
+Hệ thống được xây dựng theo mô hình Client–Server, bao gồm 3 thành phần chính:
+Frontend (Client)
+Giao diện người dùng 
+Hiển thị dữ liệu 
+Gửi request đến server 
+Backend (Server)
+Xử lý logic nghiệp vụ 
+Xử lý request/response 
+Kết nối database 
+Database
+Lưu trữ dữ liệu hệ thống 
+Phân lớp hệ thống
+Controller: nhận request 
+Service: xử lý logic 
+Model: làm việc với database 
+Kiến trúc này giúp hệ thống rõ ràng, dễ bảo trì và dễ mở rộng.
+[[HIGHLIGHTED: 3.5. Thiết kế cơ sở dữ liệu]]
+Hệ thống sử dụng cơ sở dữ liệu quan hệ với các bảng chính:
+Bảng Users
+id (PK) 
+username 
+password 
+role 
+Bảng Products
+id (PK) 
+name 
+price 
+description 
+image 
+Bảng Orders
+id (PK) 
+user_id (FK) 
+total_price 
+created_at 
+Bảng OrderDetails
+id (PK) 
+order_id (FK) 
+product_id (FK) 
+quantity 
+Mối quan hệ
+Users – Orders: 1-n 
+Orders – OrderDetails: 1-n 
+Products – OrderDetails: 1-n 
+Giải thích thiết kế
+Tách Order và OrderDetails giúp quản lý nhiều sản phẩm trong 1 đơn 
+Dùng khóa ngoại để đảm bảo liên kết dữ liệu 
+Hệ thống sử dụng Django ORM kết hợp cơ sở dữ liệu để quản lý toàn diện các luồng nghiệp vụ. Các bảng chính bao gồm: 
+Tài khoản và Khách hàng thân thiết (UserProfile): Quản lý thông tin mở rộng của User như tổng chi tiêu, điểm thưởng, lượt quay may mắn. Hệ thống tự động phân hạng (Mới, Đồng, Bạc, Vàng, Bạch Kim) và tính mức chiết khấu giảm giá.
+Sản phẩm và Giỏ hàng (Product, CartItem): Quản lý hình ảnh, giá, tồn kho, thể loại. Hỗ trợ giỏ hàng cho cả khách vãng lai (session_id) và khách đã đăng nhập.
+Đơn hàng (Order, OrderItem): Lưu mã đơn, thông tin khách, địa chỉ, tổng tiền và trạng thái (pending, confirmed, shipping, delivered). Có cờ is_paid để kiểm soát thanh toán.
+Mã giảm giá và Khuyến mãi (Coupon, Promotion): Cài đặt mã giảm %, số lần sử dụng và thời hạn.
+Hệ thống Gamification (SpinPrize, SpinHistory, RedeemItem): Quản lý phần thưởng, tỷ lệ trúng, lịch sử quay và đổi điểm.
+Thiết kế này giúp dữ liệu rõ ràng, tránh trùng lặp và dễ mở rộng.
+3.6. [[HIGHLIGHTED: Thiết kế giao diện người dùng]]
+Hệ thống được thiết kế với các màn hình chính như sau:
+Trang chủ
+Hiển thị danh sách sản phẩm 
+Có thanh tìm kiếm 
+Trang chi tiết sản phẩm
+Hiển thị thông tin chi tiết 
+Có nút thêm vào giỏ hàng 
+Trang giỏ hàng
+Hiển thị danh sách sản phẩm đã chọn 
+Cho phép chỉnh sửa số lượng 
+Trang đăng nhập/đăng ký
+Form nhập thông tin 
+Kiểm tra dữ liệu đầu vào 
+Trang quản trị
+Quản lý sản phẩm 
+Quản lý đơn hàng 
+Thiết kế UI/UX
+Giao diện đơn giản, dễ sử dụng 
+Màu sắc hài hòa 
+Responsive trên nhiều thiết bị
+Giao diện được xây dựng sử dụng Vanilla CSS và JavaScript (Fetch API) với định hướng thiết kế Premium (Gradient, đổ bóng Blur, Font Inter). 
+Navigation Header: Thanh điều hướng có hiệu ứng Blur, hiển thị real-time số lượng giỏ hàng và Avatar Dropdown.
+Vòng Quay May Mắn Đa Sắc: Giao diện Canvas với dải màu Linear Gradient và hiệu ứng pháo hoa (Confetti).
+Trang Quản Trị: Tích hợp Chart.js vẽ biểu đồ doanh thu và đơn hàng với chế độ Dark mode cao cấp.
+CHƯƠNG 4. CÀI ĐẶT VÀ TRIỂN KHAI KỸ THUẬT
+4.1. Môi trường phát triển và công nghệ sử dụng
+Trong quá trình phát triển hệ thống, nhóm đã lựa chọn các công nghệ phổ biến, phù hợp với quy mô dự án và dễ triển khai trong môi trường học tập.
+  Frontend: HTML, CSS (Vanilla), JavaScript (Fetch API).
+  Backend: Django REST Framework (DRF).
+  Database: Django ORM (kết nối MySQL).
+Frontend
+HTML: dùng để xây dựng cấu trúc trang web 
+CSS: dùng để thiết kế giao diện, bố cục và hiệu ứng 
+JavaScript: xử lý các tương tác phía client 
+[[HIGHLIGHTED: Backend]]
+[[HIGHLIGHTED: NodeJS / PHP]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: xử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  logic ]][[HIGHLIGHTED: nghiệp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vụ]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: tạo]][[HIGHLIGHTED:  API ]][[HIGHLIGHTED: và]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nối]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: với]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cơ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sở]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dữ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: liệu]][[HIGHLIGHTED:  ]]
+Database
+MySQL: hệ quản trị cơ sở dữ liệu quan hệ, dùng để lưu trữ thông tin người dùng, sản phẩm và đơn hàng 
+Công cụ phát triển
+Visual Studio Code: môi trường lập trình chính 
+GitHub: quản lý mã nguồn 
+[[HIGHLIGHTED: XAMPP / NodeJS runtime: ]][[HIGHLIGHTED: chạy]][[HIGHLIGHTED:  server local ]]
+Việc lựa chọn các công nghệ trên giúp hệ thống dễ phát triển, dễ bảo trì và phù hợp với kiến thức của nhóm.
+ 4.2. Cài đặt Frontend
+Frontend của hệ thống được xây dựng với mục tiêu mang lại trải nghiệm người dùng tốt và dễ sử dụng.
+Cấu trúc thư mục
+Frontend được tổ chức thành các thư mục chính:
+assets (chứa hình ảnh, CSS, JS) 
+components (các thành phần giao diện) 
+pages (các trang chính) 
+Các chức năng chính
+Hiển thị danh sách sản phẩm 
+Trang chi tiết sản phẩm 
+Giỏ hàng 
+Form đăng nhập/đăng ký 
+Xử lý dữ liệu phía client
+Sử dụng JavaScript để validate form (kiểm tra email, mật khẩu) 
+Gửi request đến backend thông qua API 
+Responsive Design
+Giao diện được thiết kế responsive, có thể hiển thị tốt trên:
+Máy tính 
+Tablet 
+Điện thoại 
+Việc tối ưu giao diện giúp tăng trải nghiệm người dùng và dễ sử dụng trên nhiều thiết bị.
+4.3. Cài đặt Backend và API
+Backend đóng vai trò xử lý logic và kết nối giữa frontend với cơ sở dữ liệu.
+Backend cung cấp các API xử lý logic phức tạp: 
+Quy trình Thanh toán (Checkout): Trừ tồn kho tự động, áp dụng song song Coupon và chiết khấu hạng thành viên, gửi email xác nhận qua SMTP và sinh mã QR thanh toán.
+Xử lý Đơn hàng nâng cao (Admin): Khi đơn hàng chuyển sang is_paid = True, hệ thống tự động cộng lượt quay (100k = 1 lượt) và điểm thưởng cho khách hàng.
+Logic Gamification: Thuật toán vòng quay dựa trên tỷ lệ probability linh hoạt và tính toán góc quay cho Frontend.
+[[HIGHLIGHTED: Cấu trúc hệ thống]]
+[[HIGHLIGHTED: Backend]][[HIGHLIGHTED:  được chia thành các phần:]]
+[[HIGHLIGHTED: Controller: ]][[HIGHLIGHTED: xử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  request ]][[HIGHLIGHTED: từ]][[HIGHLIGHTED:  client ]]
+[[HIGHLIGHTED: Service:]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: logic]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nghiệp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vụ]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Model: ]][[HIGHLIGHTED: tương]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tác]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: với]][[HIGHLIGHTED:  database ]]
+[[HIGHLIGHTED: Các API ]][[HIGHLIGHTED: chính]]
+[[HIGHLIGHTED: API ]][[HIGHLIGHTED: đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ký]][[HIGHLIGHTED: /]][[HIGHLIGHTED: đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhập]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: xác]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thực]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: API ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: lấy]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: danh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sách]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED: , chi ]][[HIGHLIGHTED: tiết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: API ]][[HIGHLIGHTED: giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: thêm]][[HIGHLIGHTED: /]][[HIGHLIGHTED: xóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: API ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: tạo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: và]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: quản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Xử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nghiệp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vụ]]
+[[HIGHLIGHTED: Kiểm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tra]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dữ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: liệu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đầu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vào]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Xác]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thực]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Xử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  logic ]][[HIGHLIGHTED: đặt]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Bảo ]][[HIGHLIGHTED: mật]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cơ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bản]]
+[[HIGHLIGHTED: Mã]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mật]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khẩu]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Kiểm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tra]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: quyền]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: truy]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cập]][[HIGHLIGHTED:  (admin/user) ]]
+[[HIGHLIGHTED: Backend]][[HIGHLIGHTED:  đảm bảo hệ thống hoạt động ổn định và xử lý đúng các yêu cầu từ người dùng.]]
+ 4.4. Cài đặt và tối ưu cơ sở dữ liệu
+Hệ thống sử dụng MySQL để lưu trữ dữ liệu với thiết kế đảm bảo tính toàn vẹn và hiệu quả.
+[[HIGHLIGHTED: Thiết kế bảng]]
+[[HIGHLIGHTED: Các bảng chính:]]
+[[HIGHLIGHTED: Users]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: lưu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thông]][[HIGHLIGHTED:  tin ]][[HIGHLIGHTED: người]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dùng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Products]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: lưu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thông]][[HIGHLIGHTED:  tin ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Orders]][[HIGHLIGHTED: : ]][[HIGHLIGHTED: lưu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: OrderDetails]][[HIGHLIGHTED: : chi ]][[HIGHLIGHTED: tiết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: từng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trong]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đơn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Ràng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: buộc]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dữ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: liệu]]
+[[HIGHLIGHTED: Khóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chính]][[HIGHLIGHTED:  (Primary Key) ]][[HIGHLIGHTED: cho]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mỗi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bảng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Khóa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ngoại]][[HIGHLIGHTED:  (Foreign Key) ]][[HIGHLIGHTED: liên]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giữa]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: các]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bảng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Tối]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ưu]]
+[[HIGHLIGHTED: Sử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dụng]][[HIGHLIGHTED:  index ]][[HIGHLIGHTED: cho]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: các]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cột]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tìm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kiếm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Tránh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trùng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lặp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dữ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: liệu]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Thiết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kế]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chuẩn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hóa]][[HIGHLIGHTED:  (normalization) ]]
+[[HIGHLIGHTED: Kết]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nối]][[HIGHLIGHTED:  database]]
+[[HIGHLIGHTED: Backend]][[HIGHLIGHTED:  sử dụng thư viện để kết nối và thực hiện các truy vấn SQL.]]
+[[HIGHLIGHTED: Việc thiết kế ]][[HIGHLIGHTED: database]][[HIGHLIGHTED:  hợp lý giúp hệ thống hoạt động nhanh và ổn định.]]
+[[HIGHLIGHTED:  ]][[HIGHLIGHTED: 4.5. Kiểm thử và đảm bảo chất lượng]]
+[[HIGHLIGHTED: Kiểm thử là bước quan trọng nhằm đảm bảo hệ thống hoạt động đúng yêu cầu.]]
+[[HIGHLIGHTED: Phương pháp kiểm thử]]
+[[HIGHLIGHTED: Nhóm thực hiện kiểm thử thủ công (]][[HIGHLIGHTED: manual]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: testing]][[HIGHLIGHTED: ) dựa trên các ]][[HIGHLIGHTED: test]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: case]][[HIGHLIGHTED: .]]
+[[HIGHLIGHTED: Các ]][[HIGHLIGHTED: chức]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: năng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kiểm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thử]]
+[[HIGHLIGHTED: Đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ký]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: đăng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhập]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Hiển ]][[HIGHLIGHTED: thị]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sản]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phẩm]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Giỏ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Đặt]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Phát]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hiện]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lỗi]]
+[[HIGHLIGHTED: Trong quá trình ]][[HIGHLIGHTED: test]][[HIGHLIGHTED: , nhóm phát hiện một số lỗi:]]
+[[HIGHLIGHTED: Lỗi đăng nhập sai dữ liệu ]]
+[[HIGHLIGHTED: Lỗi thêm sản phẩm vào giỏ ]]
+[[HIGHLIGHTED: Lỗi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hiển]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thị]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giao]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: diện]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Cách]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khắc]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phục]]
+[[HIGHLIGHTED: Debug code ]]
+[[HIGHLIGHTED: Kiểm]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tra]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lại]][[HIGHLIGHTED:  logic ]]
+[[HIGHLIGHTED: Test ]][[HIGHLIGHTED: lại]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sau]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sửa]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Việc kiểm thử giúp nâng cao chất lượng hệ thống trước khi hoàn thiện.]]
+[[HIGHLIGHTED:  ]][[HIGHLIGHTED: 4.6. Triển khai (]][[HIGHLIGHTED: Deploy]][[HIGHLIGHTED: )]]
+[[HIGHLIGHTED: Hệ thống hiện tại được triển khai trên môi trường ]][[HIGHLIGHTED: local]][[HIGHLIGHTED:  để phục vụ mục đích học tập và thử nghiệm.]]
+[[HIGHLIGHTED: Môi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trường]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: triển]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khai]]
+[[HIGHLIGHTED: Localhost (]][[HIGHLIGHTED: máy]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: cá]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: nhân]][[HIGHLIGHTED: ) ]]
+[[HIGHLIGHTED: Các ]][[HIGHLIGHTED: bước]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chạy]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hệ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: thống]]
+[[HIGHLIGHTED: Cài ]][[HIGHLIGHTED: đặt]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: môi]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trường]][[HIGHLIGHTED:  (NodeJS/XAMPP) ]]
+[[HIGHLIGHTED: Import database ]]
+[[HIGHLIGHTED: Chạy]][[HIGHLIGHTED:  server backend ]]
+[[HIGHLIGHTED: Mở]][[HIGHLIGHTED:  frontend ]][[HIGHLIGHTED: trên]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trình]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: duyệt]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Định ]][[HIGHLIGHTED: hướng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: triển]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: khai]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: trong]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tương]][[HIGHLIGHTED:  lai]]
+[[HIGHLIGHTED: Deploy ]][[HIGHLIGHTED: lên]][[HIGHLIGHTED:  server (VPS/Hosting) ]]
+[[HIGHLIGHTED: Sử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dụng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: dịch]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vụ]][[HIGHLIGHTED:  cloud ]]
+[[HIGHLIGHTED: Tối]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: ưu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hiệu]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: năng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: và]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: bảo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: mật]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Việc triển khai thực tế sẽ giúp hệ thống tiếp cận người dùng và hoạt động ổn định hơ]]n.
+ 
+CHƯƠNG 5. QUẢN LÝ DỰ ÁN VÀ KỶ LUẬT LÀM VIỆC
+5.1. Quản lý công việc với Jira (hoặc công cụ tương đương)
+Trong quá trình thực hiện dự án, nhóm đã sử dụng công cụ quản lý công việc (Jira/Trello) nhằm tổ chức và theo dõi tiến độ một cách hiệu quả. Việc quản lý công việc được thực hiện thông qua việc xây dựng backlog và chia nhỏ thành các task cụ thể.
+Ban đầu, nhóm tiến hành xác định các yêu cầu chức năng của hệ thống và chuyển đổi chúng thành các User Stories. Từ đó, các User Stories được đưa vào Product Backlog. Trong mỗi Sprint, nhóm lựa chọn các công việc phù hợp để đưa vào Sprint Backlog.
+[[HIGHLIGHTED: Các ]][[HIGHLIGHTED: task]][[HIGHLIGHTED:  được chia nhỏ theo từng chức năng cụ thể, ví dụ:]]
+[[HIGHLIGHTED: Thiết kế giao diện trang chủ ]]
+[[HIGHLIGHTED: Xây dựng API đăng nhập ]]
+[[HIGHLIGHTED: Tạo bảng ]][[HIGHLIGHTED: database]][[HIGHLIGHTED:  sản phẩm ]]
+[[HIGHLIGHTED: Xử lý chức năng giỏ hàng ]]
+[[HIGHLIGHTED: Mỗi ]][[HIGHLIGHTED: task]][[HIGHLIGHTED:  được gán cho một thành viên cụ thể và có thời hạn hoàn thành rõ ràng. Trạng thái của ]][[HIGHLIGHTED: task]][[HIGHLIGHTED:  được cập nhật liên tục theo các mức:]]
+[[HIGHLIGHTED: To do (chưa làm) ]]
+[[HIGHLIGHTED: In ]][[HIGHLIGHTED: progress]][[HIGHLIGHTED:  (đang làm) ]]
+[[HIGHLIGHTED: Done]][[HIGHLIGHTED:  (hoàn thành) ]]
+Việc sử dụng board giúp nhóm dễ dàng theo dõi tiến độ tổng thể, phát hiện các công việc bị chậm và kịp thời điều chỉnh kế hoạch. Ngoài ra, công cụ còn hỗ trợ việc minh bạch hóa công việc giữa các thành viên.
+5.2. Quản lý mã nguồn với Git/GitHub
+Nhóm sử dụng Git và GitHub để quản lý mã nguồn trong suốt quá trình phát triển dự án. Việc này giúp đảm bảo tính nhất quán của code, hỗ trợ làm việc nhóm hiệu quả và dễ dàng khôi phục khi xảy ra lỗi.
+Nhóm áp dụng chiến lược phân nhánh như sau:
+main: chứa phiên bản ổn định của dự án 
+develop: dùng để tích hợp các tính năng trước khi đưa lên main 
+feature/*: mỗi thành viên phát triển một tính năng riêng 
+[[HIGHLIGHTED: Quy trình làm việc:]]
+[[HIGHLIGHTED: Tạo ]][[HIGHLIGHTED: branch]][[HIGHLIGHTED:  từ ]][[HIGHLIGHTED: develop]][[HIGHLIGHTED:  (]][[HIGHLIGHTED: feature]][[HIGHLIGHTED: /]][[HIGHLIGHTED: login]][[HIGHLIGHTED: , ]][[HIGHLIGHTED: feature]][[HIGHLIGHTED: /]][[HIGHLIGHTED: cart]][[HIGHLIGHTED: ,…) ]]
+[[HIGHLIGHTED: Thực hiện ]][[HIGHLIGHTED: code]][[HIGHLIGHTED:  và ]][[HIGHLIGHTED: commit]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Đẩy ]][[HIGHLIGHTED: code]][[HIGHLIGHTED:  lên ]][[HIGHLIGHTED: GitHub]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Tạo ]][[HIGHLIGHTED: Pull]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Request]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Các thành viên khác ]][[HIGHLIGHTED: review]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: code]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Merge]][[HIGHLIGHTED:  vào ]][[HIGHLIGHTED: develop]][[HIGHLIGHTED:  ]]
+Một số nguyên tắc commit được áp dụng:
+Viết commit message rõ ràng (ví dụ: “fix login bug”, “add cart feature”) 
+Commit theo từng chức năng nhỏ, tránh commit quá lớn 
+Ví dụ commit quan trọng:
+Khởi tạo project 
+Hoàn thành chức năng đăng nhập 
+Hoàn thành chức năng giỏ hàng 
+Việc sử dụng GitHub giúp nhóm quản lý lịch sử thay đổi code, hỗ trợ làm việc nhóm và tránh xung đột code.
+5.3. Biên bản họp và theo dõi tiến độ
+Trong quá trình thực hiện dự án, nhóm thường xuyên tổ chức các buổi họp để trao đổi và cập nhật tiến độ công việc.
+[[HIGHLIGHTED: Các loại họp bao gồm:]]
+[[HIGHLIGHTED: Họp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: định]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: kỳ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hàng]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tuần]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Họp]][[HIGHLIGHTED:  Sprint (Planning, Review) ]]
+[[HIGHLIGHTED: Họp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: xử]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: lý]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vấn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đề]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phát]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: sinh]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Nội dung các buổi họp thường bao gồm:]]
+[[HIGHLIGHTED: Báo cáo tiến độ từng thành viên ]]
+[[HIGHLIGHTED: Những công việc đã hoàn thành ]]
+[[HIGHLIGHTED: Những]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: vấn]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: đề]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: gặp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: phải]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Kế]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: hoạch]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tiếp]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: theo]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Mỗi buổi họp đều có ghi chép lại nội dung (biên bản họp) để theo dõi và làm căn cứ đánh giá tiến độ.]]
+[[HIGHLIGHTED: Ngoài ra, nhóm sử dụng các phương pháp theo dõi tiến độ như:]]
+[[HIGHLIGHTED: Checklist ]][[HIGHLIGHTED: công]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: việc]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: theo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tuần]][[HIGHLIGHTED:  ]]
+[[HIGHLIGHTED: Theo ]][[HIGHLIGHTED: dõi]][[HIGHLIGHTED:  task ]][[HIGHLIGHTED: trên]][[HIGHLIGHTED:  Jira/Trello ]]
+[[HIGHLIGHTED: Đánh]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: giá]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: tiến]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: độ]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: theo]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: từng]][[HIGHLIGHTED:  Sprint ]]
+[[HIGHLIGHTED: Trong một số trường hợp, nhóm có thể sử dụng biểu đồ ]][[HIGHLIGHTED: burn-down]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: chart]][[HIGHLIGHTED:  để theo dõi lượng công việc còn lại theo thời gian, từ đó đánh giá khả năng hoàn thành ]][[HIGHLIGHTED: Sprint]][[HIGHLIGHTED: .]]
+ 5.4. Vai trò Scrum Master và xử lý xung đột
+Scrum Master đóng vai trò quan trọng trong việc đảm bảo dự án diễn ra đúng tiến độ và đúng quy trình.
+[[HIGHLIGHTED: Các nhiệm vụ chính của ]][[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Master]][[HIGHLIGHTED:  bao gồm:]]
+[[HIGHLIGHTED: Điều phối công việc giữa các thành viên ]]
+[[HIGHLIGHTED: Theo dõi tiến độ dự án ]]
+[[HIGHLIGHTED: Đảm bảo các ]][[HIGHLIGHTED: task]][[HIGHLIGHTED:  được cập nhật đầy đủ ]]
+[[HIGHLIGHTED: Hỗ trợ giải quyết các vấn đề phát sinh ]]
+[[HIGHLIGHTED: Trong quá trình làm việc, nhóm có thể gặp phải một số khó khăn như:]]
+[[HIGHLIGHTED: Trùng ]][[HIGHLIGHTED: code]][[HIGHLIGHTED:  giữa các thành viên ]]
+[[HIGHLIGHTED: Không thống nhất cách làm ]]
+[[HIGHLIGHTED: Chậm tiến độ ]]
+[[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Master]][[HIGHLIGHTED:  có trách nhiệm:]]
+[[HIGHLIGHTED: Tổ chức trao đổi để thống nhất hướng giải quyết ]]
+[[HIGHLIGHTED: Phân chia lại công việc nếu cần ]]
+[[HIGHLIGHTED: Hỗ trợ thành viên gặp khó khăn ]]
+[[HIGHLIGHTED: Ngoài ra, ]][[HIGHLIGHTED: Scrum]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: Master]][[HIGHLIGHTED:  cũng đảm bảo kỷ luật làm việc trong nhóm:]]
+[[HIGHLIGHTED: Yêu cầu cập nhật tiến độ thường xuyên ]]
+[[HIGHLIGHTED: Đảm bảo ]][[HIGHLIGHTED: commit]][[HIGHLIGHTED:  ]][[HIGHLIGHTED: code]][[HIGHLIGHTED:  đúng quy trình ]]
+[[HIGHLIGHTED: Nhắc nhở ]][[HIGHLIGHTED: deadline]][[HIGHLIGHTED:  ]]
+Việc duy trì kỷ luật và giao tiếp hiệu quả giúp nhóm hạn chế xung đột và nâng cao hiệu suất làm việc.
+CHƯƠNG 6. ĐÁNH GIÁ KẾT QUẢ VÀ BÀI HỌC KINH NGHIỆM
+6.1. Đánh giá mức độ hoàn thành mục tiêu
+Dự án ToolShop đã hoàn thiện toàn bộ hệ sinh thái khép kín từ đặt hàng, thanh toán đến chương trình chăm sóc khách hàng thân thiết (Loyalty Program). Hệ thống đảm bảo tính bảo mật Token và toàn vẹn dữ liệu kế toán, sẵn sàng cho quá trình triển khai thực tế.
+6.2. Những khó khăn và cách khắc phục
+  Thiếu kinh nghiệm → tìm tài liệu học thêm 
+  Lỗi code → debug và trao đổi nhóm.
+6.3. Bài học kinh nghiệm về kỹ thuật
+  Hiểu cách xây dựng hệ thống web 
+  Làm việc với database 
+  Xây dựng API.
+6.4. Bài học kinh nghiệm về kỹ năng mềm
+  Làm việc nhóm 
+  Quản lý thời gian 
+  Giao tiếp hiệu quả.
+KẾT LUẬN
+Dự án đã giúp nhóm hiểu rõ quy trình phát triển phần mềm và nâng cao kỹ năng lập trình web. Đây là nền tảng quan trọng để nhóm tiếp tục phát triển trong lĩnh vực công nghệ thông tin. 
+PHỤ LỤC
+- Liên kết GitHub repository.- Liên kết Jira board (hoặc hình minh họa).- Các biên bản họp.- Một số test case hoặc kết quả kiểm thử.- Hình ảnh giao diện hệ thống.

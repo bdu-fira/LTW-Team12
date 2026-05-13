@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập Kênh Người Bán - ToolShop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="config.js"></script>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Green theme for sellers */
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+        }
+        .container {
+            background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 400px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); text-align: center;
+        }
+        h1 { color: #111827; margin-bottom: 10px; font-size: 24px; }
+        p { color: #6b7280; margin-bottom: 30px; font-size: 15px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: #374151; font-size: 14px; }
+        input {
+            width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px;
+            transition: 0.3s; box-sizing: border-box;
+        }
+        input:focus { border-color: #10b981; outline: none; box-shadow: 0 0 0 3px rgba(16,185,129,0.1); }
+        .btn {
+            background: #10b981; color: white; border: none; padding: 14px; width: 100%;
+            border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { background: #059669; }
+        .error { color: #ef4444; font-size: 14px; margin-bottom: 15px; display: none; }
+        .links { margin-top: 20px; font-size: 14px; }
+        .links a { color: #10b981; text-decoration: none; font-weight: 500; }
+        .links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div style="font-size: 40px; margin-bottom: 10px;">🏪</div>
+        <h1>Kênh Người Bán</h1>
+        <p>Đăng nhập để quản lý Shop của bạn</p>
+        
+        <div class="error" id="errorMsg"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="username" placeholder="Nhập tên đăng nhập" required>
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+            </div>
+            <button type="submit" class="btn">Đăng nhập</button>
+        </form>
+
+        <div class="links">
+            <p>Chưa có tài khoản bán hàng? <a href="seller_register.html">Đăng ký ngay</a></p>
+            <p><a href="index.html">← Quay lại trang mua sắm</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const err = document.getElementById('errorMsg');
+            
+            btn.disabled = true;
+            btn.textContent = 'Đang xử lý...';
+            err.style.display = 'none';
+
+            try {
+                const res = await apiFetch('/auth/login/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                
+                const data = await res.json();
+                if (res.ok) {
+                    // Check if they have a seller profile
+                    const checkRes = await apiFetch('/seller/profile/', {
+                        headers: { 'Authorization': `Token ${data.token}` }
+                    });
+                    
+                    if (checkRes.ok) {
+                        localStorage.setItem('seller_token', data.token);
+                        localStorage.setItem('seller_username', data.username);
+                        window.location.href = 'seller_dashboard.html';
+                    } else {
+                        err.textContent = "Tài khoản này chưa đăng ký cửa hàng!";
+                        err.style.display = 'block';
+                    }
+                } else {
+                    err.textContent = data.error || 'Sai tên đăng nhập hoặc mật khẩu!';
+                    err.style.display = 'block';
+                }
+            } catch (e) {
+                err.textContent = 'Lỗi kết nối máy chủ';
+                err.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Đăng nhập';
+            }
+        };
+    </script>
+</body>
+</html>

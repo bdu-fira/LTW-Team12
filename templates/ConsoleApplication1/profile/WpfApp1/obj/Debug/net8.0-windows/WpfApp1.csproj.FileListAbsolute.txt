@@ -1,0 +1,2 @@
+D:\Thư mục mới\ConsoleApplication1\profile\WpfApp1\obj\Debug\net8.0-windows\App.g.cs
+D:\Thư mục mới\ConsoleApplication1\profile\WpfApp1\obj\Debug\net8.0-windows\WpfApp1_MarkupCompile.cache

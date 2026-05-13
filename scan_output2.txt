@@ -1,0 +1,18 @@
+showSection found:
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const sec = document.getElementById(`sec-${name}`);
+  if (sec) sec.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{ if(n.textContent.includes(titles[name]?.split(' ')[1]||'X')) n.classList.add('active'); });
+  document.getElementById('pageTitle').textContent = titles[name] 
+
+loaders map context:
+lit(' ')[1]||'X')) n.classList.add('active'); });
+  document.getElementById('pageTitle').textContent = titles[name] || name;
+  const loaders = {orders:loadOrders,products:loadProducts,users:loadUsers,reviews:loadReviews,coupons:loadCoupons,staff:loadStaff,content:loadContent,luckyspin:loadLuckySpin};
+  if (loaders[name]) loaders[name]();
+}
+
+// ===== API =====
+async function apiFetch(url, opts={}) 

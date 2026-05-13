@@ -1,0 +1,53 @@
+=== NAV ITEMS ===
+  pos=24535 text='class="nav-item active" onclick="showSection(\'dashboard\')">📊 Dashboard'
+  pos=24721 text='class="nav-item" onclick="showSection(\'orders\')">📦 Đơn hàng 0'
+  pos=24862 text='class="nav-item" onclick="showSection(\'products\')">🛍️ Sản phẩm'
+  pos=24955 text='class="nav-item" onclick="showSection(\'coupons\')">🎟️ Mã giảm giá'
+  pos=25050 text='class="nav-item" onclick="showSection(\'luckyspin\')">🎡 Vòng quay'
+  pos=25229 text='class="nav-item" onclick="showSection(\'users\')">👥 Tài khoản'
+  pos=25319 text='class="nav-item" onclick="showSection(\'reviews\')">⭐ Đánh giá'
+  pos=25410 text='class="nav-item" onclick="showSection(\'staff\')">🔑 Nhân viên'
+  pos=25583 text='class="nav-item" onclick="showSection(\'content\')">🖼️ Banner & CMS'
+  pos=25679 text='class="nav-item" onclick="showSection(\'settings\')">⚙️ Cấu hình Shop'
+
+=== SECTION IDs ===
+
+=== review references ===
+  pos=11455 ctx='GE */\n.product-img-preview{width:80px;height:80px;object-fit:cover;border-radius'
+  pos=13552 ctx='gap:1rem;}\n.banner-preview{width:100%;height:120px;object-fit:cover;border-radiu'
+  pos=13780 ctx=':0.85rem;}\n.banner-preview img{width:100%;height:100%;object-fit:cover;border-ra'
+  pos=25358 ctx='click="showSection(\'reviews\')"><span>⭐</span> Đánh giá</div>\n      <div class="n'
+  pos=30438 ctx='   </div>\n\n    <!-- REVIEWS -->\n    <div class="section" id="sec-reviews">\n     '
+  pos=30483 ctx='s="section" id="sec-reviews">\n      <div class="table-wrap"><table><thead><tr><t'
+  pos=30677 ctx='></thead><tbody id="reviewsTable"></tbody></table></div>\n    </div>\n\n    <!-- CO'
+  pos=39684 ctx='<img id="productImgPreview" class="product-img-preview" src="https://placehold.c'
+  pos=39712 ctx='class="product-img-preview" src="https://placehold.co/80x80?text=Ảnh" alt="previ'
+  pos=39768 ctx='x80?text=Ảnh" alt="preview">\n        <div>\n          <input type="file" id="prod'
+  pos=39890 ctx='y:none;" onchange="previewProductImg(this)">\n          <button class="img-upload'
+  pos=49255 ctx=",users:'Người dùng',reviews:'Đánh giá',coupons:'Mã Giảm Giá',staff:'Nhân viên & "
+  pos=49992 ctx='cts,users:loadUsers,reviews:loadReviews,coupons:loadCoupons,staff:loadStaff,cont'
+  pos=50000 ctx='s:loadUsers,reviews:loadReviews,coupons:loadCoupons,staff:loadStaff,content:load'
+  pos=51526 ctx=' class="stat-label">Review ẩn</div><div class="stat-value c-yellow">${s.hidden_r'
+  pos=51585 ctx='-yellow">${s.hidden_reviews}</div></div>\n      <div class="stat-card"><div class'
+  pos=61337 ctx="/tr>';\n}\n\nfunction previewProductImg(input) {\n  if (input.files && input.files[0"
+  pos=61500 ctx="entById('productImgPreview').src = e.target.result;\n    reader.readAsDataURL(inp"
+  pos=61782 ctx="entById('productImgPreview').src = 'https://placehold.co/80x80?text=Ảnh';\n  docu"
+  pos=62664 ctx="entById('productImgPreview').src = p.image ? (p.image.startsWith('http') ? p.ima"
+  pos=66995 ctx='ers();}\n}\n\n// ===== REVIEWS =====\nasync function loadReviews() {\n  const res = a'
+  pos=67024 ctx="====\nasync function loadReviews() {\n  const res = await apiFetch('/admin/reviews"
+  pos=67071 ctx=" = await apiFetch('/admin/reviews/');\n  if(!res.ok) return;\n  const reviews = aw"
+  pos=67119 ctx="ok) return;\n  const reviews = await res.json();\n  document.getElementById('revie"
+  pos=67174 ctx="ent.getElementById('reviewsTable').innerHTML = reviews.length ? reviews.map(r=>`"
+  pos=67201 ctx='Table\').innerHTML = reviews.length ? reviews.map(r=>`\n    <tr style="${r.is_hidd'
+  pos=67218 ctx=' = reviews.length ? reviews.map(r=>`\n    <tr style="${r.is_hidden?\'opacity:0.5\':'
+  pos=67790 ctx='-xs" onclick="toggleReview(${r.id})">${r.is_hidden?\'Hiện\':\'Ẩn\'}</button>\n       '
+  pos=67904 ctx='-xs" onclick="deleteReview(${r.id})">Xóa</button>\n      </div></td>\n    </tr>`).'
+  pos=68107 ctx='sync function toggleReview(id) {\n  const res = await apiFetch(`/admin/reviews/${'
+  pos=68151 ctx=" = await apiFetch(`/admin/reviews/${id}/toggle/`,{method:'PATCH'});\n  if(res.ok)"
+  pos=68245 ctx="ập nhật','success');loadReviews();}\n}\n\nasync function deleteReview(id) {\n  if(!c"
+  pos=68285 ctx="sync function deleteReview(id) {\n  if(!confirm('Xóa đánh giá?')) return;\n  const"
+  pos=68369 ctx=" = await apiFetch(`/admin/reviews/${id}/`,{method:'DELETE'});\n  if(res.ok){toast"
+  pos=68452 ctx=" Đã xóa','success');loadReviews();}\n}\n\n// ===== COUPONS =====\nasync function loa"
+
+=== Last 200 chars before </body> ===
+"u khi gửi thành công\n      if (mode === 'user') document.getElementById('ticketUsername').value = '';\n      document.getElementById('ticketReason').value = '';\n    } else {\n      toast('❌ ' + (data.error || 'Lỗi'), 'error');\n    }\n  } catch(e) {\n    toast('❌ Lỗi kết nối', 'error');\n  }\n}\n\n</script>\n"
